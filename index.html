@@ -347,6 +347,15 @@
             <!-- Injecté par JS -->
           </div>
 
+          <!-- Mes réservations récentes (permet à la cliente de reporter ou annuler) -->
+          <div id="client-my-bookings-section" class="hidden space-y-2.5 pt-1">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base text-brand-primary tracking-wide font-bold">Mes Rendez-vous</h3>
+              <span class="text-[10px] text-brand-primary/60 font-semibold">Reporter ou annuler</span>
+            </div>
+            <div id="client-my-bookings-list" class="space-y-2"></div>
+          </div>
+
           <!-- Offres professionnelles (créées par la gérante) -->
           <div id="client-offers-section" class="space-y-2.5 pt-1">
             <div class="flex items-center justify-between">
@@ -698,6 +707,25 @@
               <span>Envoyer sur WhatsApp au salon</span>
             </a>
 
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="conf-reschedule-btn"
+                onclick="rescheduleActiveClientBooking()"
+                class="py-2.5 px-3 rounded-xl bg-brand-primary-tint text-brand-primary font-bold text-xs hover:bg-brand-primary hover:text-white transition-colors"
+              >
+                Reporter le RDV
+              </button>
+              <button
+                type="button"
+                id="conf-cancel-btn"
+                onclick="cancelActiveClientBooking()"
+                class="py-2.5 px-3 rounded-xl bg-brand-accent-light text-brand-accent font-bold text-xs hover:bg-brand-accent hover:text-white transition-colors"
+              >
+                Annuler le RDV
+              </button>
+            </div>
+
             <button
               type="button"
               onclick="switchAppMode('manager')"
@@ -855,14 +883,28 @@
             onclick="setManagerFilter('PENDING')"
             class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
           >
-            À valider (Sur mesure)
+            À valider
           </button>
           <button
             id="filter-btn-CONFIRMED"
             onclick="setManagerFilter('CONFIRMED')"
             class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
           >
-            Confirmés
+            Validées
+          </button>
+          <button
+            id="filter-btn-COMPLETED"
+            onclick="setManagerFilter('COMPLETED')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Terminées
+          </button>
+          <button
+            id="filter-btn-CANCELLED"
+            onclick="setManagerFilter('CANCELLED')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Annulées
           </button>
           <button
             id="filter-btn-PRO"
@@ -1211,7 +1253,17 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-brand-primary mb-1">Prestation</label>
-          <select id="w-service" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+          <select id="w-service" onchange="onWalkinServiceChange()" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+        </div>
+        <div id="w-custom-wrap" class="hidden p-3 rounded-2xl bg-brand-primary-tint border border-brand-subtle space-y-2.5">
+          <div>
+            <label for="w-custom-desc" class="block text-xs font-bold text-brand-primary mb-1">Description du modèle apporté par la cliente <span class="text-brand-accent">*</span></label>
+            <textarea id="w-custom-desc" rows="2" placeholder="Ex : Modèle apporté par la cliente — tresses longues avec boucles, mèches fournies..." class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary bg-white focus:outline-none focus:border-brand-accent"></textarea>
+          </div>
+          <div>
+            <label for="w-custom-price" class="block text-xs font-bold text-brand-primary mb-1">Tarif convenu (FCFA, facultatif)</label>
+            <input type="number" id="w-custom-price" min="0" step="500" placeholder="Laisser vide si devis en attente" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs font-bold text-brand-primary bg-white focus:outline-none focus:border-brand-accent" />
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1327,31 +1379,39 @@
       <form id="off-form" onsubmit="saveOffer(event)" class="space-y-3.5">
         <input type="hidden" id="off-edit-id" />
 
-        <div>
-          <label for="off-title" class="block text-xs font-bold text-brand-primary mb-1">Titre de l'offre <span class="text-brand-accent">*</span></label>
-          <input type="text" id="off-title" required placeholder="Ex : Forfait Mariée &amp; Cortège" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="off-target" class="block text-xs font-bold text-brand-primary mb-1">Badge / Type d'offre</label>
+            <select id="off-target" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white">
+              <option>Pack VIP</option>
+              <option>Offre Mariée</option>
+              <option>Remise Showroom</option>
+              <option>Coiffeuses &amp; salons partenaires</option>
+              <option>Mariages &amp; événements</option>
+              <option>Entreprises &amp; comités</option>
+              <option>Shootings, mannequins &amp; agences</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div>
+            <label for="off-duration" class="block text-xs font-bold text-brand-primary mb-1">Durée / Validité (texte)</label>
+            <input type="text" id="off-duration" placeholder="Ex : 2h00 ou Cette semaine" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent" />
+          </div>
         </div>
 
         <div>
-          <label for="off-target" class="block text-xs font-bold text-brand-primary mb-1">Public professionnel visé</label>
-          <select id="off-target" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white">
-            <option>Coiffeuses &amp; salons partenaires</option>
-            <option>Mariages &amp; événements</option>
-            <option>Entreprises &amp; comités</option>
-            <option>Shootings, mannequins &amp; agences</option>
-            <option>Écoles &amp; formations</option>
-            <option>Autre</option>
-          </select>
+          <label for="off-title" class="block text-xs font-bold text-brand-primary mb-1">Intitulé de l'offre <span class="text-brand-accent">*</span></label>
+          <input type="text" id="off-title" required placeholder="Ex : Pack Pose Frontal HD + Soin Capillaire" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent" />
         </div>
 
         <div>
-          <label for="off-description" class="block text-xs font-bold text-brand-primary mb-1">Description &amp; conditions</label>
-          <textarea id="off-description" rows="2" placeholder="Ex : Coiffure de la mariée + 4 demoiselles d'honneur, déplacement possible à domicile" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent"></textarea>
+          <label for="off-description" class="block text-xs font-bold text-brand-primary mb-1">Détails de l'offre professionnelle</label>
+          <textarea id="off-description" rows="2" placeholder="Ex : Comprend la pose complète, la customisation et un soin hydratant offert" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent"></textarea>
         </div>
 
         <div>
-          <span class="block text-xs font-bold text-brand-primary mb-1">Prestations incluses</span>
-          <div id="off-services-list" class="max-h-36 overflow-y-auto p-2.5 rounded-xl border border-brand-subtle bg-brand-surface space-y-1.5">
+          <span class="block text-xs font-bold text-brand-primary mb-1">Prestations / produits à réduire</span>
+          <div id="off-services-list" class="max-h-32 overflow-y-auto p-2.5 rounded-xl border border-brand-subtle bg-brand-surface space-y-1.5">
             <!-- Cases à cocher injectées par JS -->
           </div>
         </div>
@@ -1360,17 +1420,21 @@
           <div class="flex flex-wrap gap-4 text-xs font-semibold text-brand-primary">
             <label class="flex items-center gap-1.5 cursor-pointer">
               <input type="radio" name="off-price-type" value="fixed" checked onchange="onOfferPriceTypeChange()" />
-              <span>Tarif pro fixe</span>
+              <span>Tarif réduit / fixe</span>
             </label>
             <label class="flex items-center gap-1.5 cursor-pointer">
               <input type="radio" name="off-price-type" value="quote" onchange="onOfferPriceTypeChange()" />
               <span>Sur devis</span>
             </label>
           </div>
-          <div id="off-price-fields" class="grid grid-cols-2 gap-3">
+          <div id="off-price-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label for="off-price" class="block text-xs font-bold text-brand-primary mb-1">Tarif pro (FCFA)</label>
-              <input type="number" id="off-price" min="0" step="500" placeholder="Ex : 75000" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary bg-white" />
+              <label for="off-original-price" class="block text-xs font-bold text-brand-primary mb-1">Ancien tarif (barré)</label>
+              <input type="number" id="off-original-price" min="0" step="500" placeholder="Ex : 27000" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white" />
+            </div>
+            <div>
+              <label for="off-price" class="block text-xs font-bold text-brand-primary mb-1">Tarif offre (FCFA)</label>
+              <input type="number" id="off-price" min="0" step="500" placeholder="Ex : 20000" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-sm font-bold text-brand-accent bg-white" />
             </div>
             <div>
               <label for="off-price-unit" class="block text-xs font-bold text-brand-primary mb-1">Facturation</label>
@@ -1392,6 +1456,17 @@
           </div>
         </div>
 
+        <div class="p-3 rounded-2xl bg-brand-primary-tint border border-brand-subtle space-y-2">
+          <span class="block text-xs font-bold text-brand-primary">Photo de l'offre (facultatif)</span>
+          <div class="flex items-center gap-3">
+            <img id="off-image-preview" src="" alt="" class="hidden w-14 h-14 rounded-xl object-cover border border-brand-subtle shrink-0" />
+            <div class="flex-1 space-y-2">
+              <input type="file" id="off-image-file" accept="image/*" onchange="onOfferImageFile(event)" class="block w-full text-[11px] text-brand-primary file:mr-2 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-brand-primary file:text-white file:text-[11px] file:font-bold" />
+              <input type="url" id="off-image-url" oninput="onOfferImageUrl()" placeholder="https://... (facultatif)" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary bg-white" />
+            </div>
+          </div>
+        </div>
+
         <label class="flex items-center gap-2 text-xs font-semibold text-brand-primary cursor-pointer">
           <input type="checkbox" id="off-active" class="w-4 h-4" checked />
           <span>Offre publiée sur l'application cliente</span>
@@ -1404,6 +1479,43 @@
           <button type="submit" id="off-submit-label" class="flex-[2] py-3 rounded-2xl bg-brand-accent-grad hover:opacity-95 text-white text-xs font-bold shadow-sm">
             Publier l'offre
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE REPORTER UN RENDEZ-VOUS (CLIENTE OU GÉRANTE)                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-reschedule" class="fixed inset-0 bg-brand-primary-dark/75 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-brand-subtle rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3 border-b border-brand-subtle pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand-accent">Changement de créneau</span>
+          <h3 class="font-display text-2xl text-brand-primary mt-0.5">Reporter le rendez-vous</h3>
+          <p id="resched-sub" class="text-xs text-brand-primary/70 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeAllModals()" class="p-1.5 rounded-lg text-brand-primary/60 hover:text-brand-primary hover:bg-brand-primary-tint">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitReschedule(event)" class="space-y-3.5">
+        <input type="hidden" id="resched-booking-id" />
+        <div>
+          <label for="resched-date" class="block text-xs font-bold text-brand-primary mb-1">Nouveau jour</label>
+          <select id="resched-date" onchange="populateRescheduleTimes()" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+        </div>
+        <div>
+          <label for="resched-time" class="block text-xs font-bold text-brand-primary mb-1">Nouveau créneau disponible</label>
+          <select id="resched-time" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary bg-white"></select>
+          <p id="resched-no-slots" class="hidden text-[11px] text-brand-accent font-semibold mt-1">Aucun créneau libre ce jour-là.</p>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeAllModals()" class="flex-1 py-3 rounded-2xl bg-brand-primary-tint text-brand-primary text-xs font-bold">Annuler</button>
+          <button type="submit" id="resched-submit-btn" class="flex-[2] py-3 rounded-2xl bg-brand-accent-grad text-white text-xs font-bold shadow-sm">Confirmer le report</button>
         </div>
       </form>
     </div>
@@ -1549,42 +1661,51 @@
     // Offres professionnelles par défaut
     const DEFAULT_OFFERS = [
       {
+        id: "off-pack-vip",
+        title: "Pack Pose Frontal HD + Soin Capillaire",
+        target: "Pack VIP",
+        duration: "2h00",
+        description: "Pose complète avec customisation de la lace et soin hydratant offert.",
+        serviceIds: ["srv-perruques", "srv-soins"],
+        priceType: "fixed",
+        originalPrice: 27000,
+        price: 20000,
+        priceUnit: "flat",
+        minQty: 1,
+        validUntil: "",
+        imageUrl: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=85",
+        active: true
+      },
+      {
         id: "off-mariage",
         title: "Forfait Mariée & Cortège",
-        target: "Mariages & événements",
+        target: "Offre Mariée",
+        duration: "Demi-journée",
         description: "Coiffure de la mariée + demoiselles d'honneur. Essai offert une semaine avant.",
         serviceIds: ["srv-perruques", "srv-soins"],
         priceType: "fixed",
+        originalPrice: 95000,
         price: 75000,
         priceUnit: "flat",
         minQty: 4,
         validUntil: "",
+        imageUrl: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=400&q=85",
         active: true
       },
       {
         id: "off-partenaires",
         title: "Tarif Coiffeuses Partenaires",
         target: "Coiffeuses & salons partenaires",
+        duration: "1h30",
         description: "Pose de perruques pour vos clientes à tarif professionnel, à partir de 3 poses.",
         serviceIds: ["srv-perruques"],
         priceType: "fixed",
+        originalPrice: 15000,
         price: 11000,
         priceUnit: "person",
         minQty: 3,
         validUntil: "",
-        active: true
-      },
-      {
-        id: "off-shooting",
-        title: "Pack Shooting & Défilé",
-        target: "Shootings, mannequins & agences",
-        description: "Mise en beauté capillaire de plusieurs mannequins sur site. Devis selon le nombre de looks.",
-        serviceIds: ["srv-tresses-longues", "srv-perruques"],
-        priceType: "quote",
-        price: null,
-        priceUnit: "flat",
-        minQty: 2,
-        validUntil: "",
+        imageUrl: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=400&q=85",
         active: true
       }
     ];
@@ -1601,14 +1722,14 @@
     function persistCatalog() {
       try {
         localStorage.setItem("bfh_services_v2", JSON.stringify(SERVICES));
-        localStorage.setItem("bfh_offers_v1", JSON.stringify(OFFERS));
+        localStorage.setItem("bfh_offers_v2", JSON.stringify(OFFERS));
       } catch (e) {
         showToast("Stockage local plein : utilisez une URL plutôt qu'une photo importée.");
       }
     }
 
     let SERVICES = loadStored("bfh_services_v2", DEFAULT_SERVICES);
-    let OFFERS = loadStored("bfh_offers_v1", DEFAULT_OFFERS);
+    let OFFERS = loadStored("bfh_offers_v2", DEFAULT_OFFERS);
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1643,6 +1764,12 @@
     function offerTotal(off, qty) {
       if (off.priceType === "quote" || !off.price) return null;
       return off.priceUnit === "person" ? off.price * Math.max(qty, off.minQty || 1) : off.price;
+    }
+
+    function offerOriginalPrice(off) {
+      if (off.originalPrice && off.originalPrice > (off.price || 0)) return off.originalPrice;
+      const sum = offerRegularValue(off);
+      return off.priceUnit === "flat" && sum > (off.price || 0) ? sum : null;
     }
 
     function offerRegularValue(off) {
@@ -1747,6 +1874,7 @@
       managerFilter: "ALL",
       isDelegatedCommission: true,
       activeModalBookingId: null,
+      lastCreatedBookingId: null,
       managerReplyAudio: null,
       salonSettings: {
         primaryColor: "#4B1E5C",
@@ -2171,46 +2299,85 @@
       const showOffers = offers.length > 0 && (showPro || appState.selectedCategory === "Toutes");
       offersSection.classList.toggle("hidden", !showOffers);
       if (showOffers) renderClientOffers(offers);
+      renderClientMyBookings();
     }
 
     function renderClientOffers(offers) {
       const container = document.getElementById("client-offers-container");
       container.innerHTML = offers.map(off => {
         const included = (off.serviceIds || []).map(id => SERVICES.find(s => s.id === id)).filter(Boolean);
-        const regular = offerRegularValue(off);
-        const showRegular = off.priceType === "fixed" && off.priceUnit === "flat" && regular > off.price;
+        const orig = off.priceType === "fixed" ? offerOriginalPrice(off) : null;
+        const imgSrc = off.imageUrl || (included[0] && included[0].imageUrl) || SAMPLE_INSPIRATION_PHOTO;
         return `
           <div
             onclick="selectProOffer('${off.id}')"
-            class="relative overflow-hidden p-3.5 rounded-2xl bg-white border-2 border-brand-accent/40 hover:border-brand-accent transition-all cursor-pointer shadow-xs group"
+            class="p-2.5 rounded-2xl bg-white border-2 border-brand-accent/40 hover:border-brand-accent transition-all cursor-pointer flex items-center gap-3 shadow-xs group"
           >
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <span class="inline-block px-2 py-0.5 rounded-md bg-brand-accent text-white text-[9px] font-bold uppercase tracking-widest">Pro</span>
-                <span class="text-[10px] font-semibold text-brand-primary/65 ml-1">${escapeHtml(off.target)}</span>
-                <h4 class="font-bold text-sm text-brand-primary leading-snug mt-1">${escapeHtml(off.title)}</h4>
-              </div>
-              <div class="text-right shrink-0">
-                ${showRegular ? `<div class="text-[10px] text-brand-primary/45 line-through">${formatPrice(regular)}</div>` : ""}
-                <div class="text-xs font-extrabold text-brand-accent">${offerPriceText(off)}</div>
-              </div>
+            <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-brand-subtle bg-brand-primary-tint">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(off.title)}"
+                onerror="this.src='${SAMPLE_INSPIRATION_PHOTO}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
             </div>
-            ${off.description ? `<p class="text-[11px] text-brand-primary/70 mt-1.5 line-clamp-2">${escapeHtml(off.description)}</p>` : ""}
-            ${included.length ? `
-              <div class="flex flex-wrap gap-1 mt-2">
-                ${included.map(s => `<span class="px-2 py-0.5 rounded-full bg-brand-primary-tint text-brand-primary text-[10px] font-semibold">${escapeHtml(s.category)}</span>`).join("")}
-              </div>` : ""}
-            <div class="mt-2.5 flex items-center justify-between text-[10px]">
-              <span class="text-brand-primary/60 font-semibold">
-                ${off.minQty > 1 ? `Dès ${off.minQty} personnes` : "Sans minimum"}${off.validUntil ? ` &bull; jusqu'au ${formatIsoDate(off.validUntil)}` : ""}
-              </span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-brand-accent-light group-hover:bg-brand-accent group-hover:text-white text-brand-accent font-bold transition-colors">
-                Réserver l'offre
-              </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-brand-accent text-white text-[9px] font-bold uppercase tracking-widest shrink-0">
+                  ${escapeHtml(off.target || "PRO")}
+                </span>
+                <div class="text-right leading-tight shrink-0">
+                  ${orig ? `<div class="text-[10.5px] text-brand-primary/45 line-through font-semibold">${formatPrice(orig)}</div>` : ""}
+                  <div class="text-xs font-extrabold text-brand-accent">${offerPriceText(off)}</div>
+                </div>
+              </div>
+              <h4 class="font-bold text-sm text-brand-primary leading-snug mt-1">${escapeHtml(off.title)}</h4>
+              ${off.description ? `<p class="text-[11px] text-brand-primary/65 line-clamp-1 mt-0.5">${escapeHtml(off.description)}</p>` : ""}
+              <div class="mt-2 flex items-center justify-between gap-2 text-[10px]">
+                <span class="text-brand-primary/60 font-semibold truncate">
+                  ${off.duration ? `${escapeHtml(off.duration)}` : (off.minQty > 1 ? `Dès ${off.minQty} pers.` : "Offre pro")}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-brand-accent-light group-hover:bg-brand-accent group-hover:text-white text-brand-accent font-bold transition-colors shrink-0">
+                  Réserver
+                </span>
+              </div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function renderClientMyBookings() {
+      const sec = document.getElementById("client-my-bookings-section");
+      const listEl = document.getElementById("client-my-bookings-list");
+      if (!sec || !listEl) return;
+      const active = appState.bookings.filter(b => b.status === "PENDING" || b.status === "CONFIRMED");
+      sec.classList.toggle("hidden", active.length === 0);
+      if (active.length === 0) return;
+
+      listEl.innerHTML = active.slice(0, 4).map(b => `
+        <div class="p-3 rounded-2xl bg-white border border-brand-subtle shadow-xs space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono font-bold text-brand-primary/60">${b.id} &bull; ${b.dateLabel} à ${b.time}</div>
+              <div class="text-xs font-bold text-brand-primary truncate mt-0.5">${escapeHtml(b.serviceName)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0 ${
+              b.status === "PENDING" ? "bg-brand-accent-light text-brand-accent" : "bg-brand-primary-tint text-brand-primary"
+            }">
+              ${b.status === "PENDING" ? "En attente" : "Validée"}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openRescheduleModal('${b.id}')" class="py-1.5 rounded-xl bg-brand-primary-tint text-brand-primary text-[11px] font-bold hover:bg-brand-primary hover:text-white transition-colors">
+              Reporter
+            </button>
+            <button type="button" onclick="askCancelBooking('${b.id}')" class="py-1.5 rounded-xl bg-brand-accent-light text-brand-accent text-[11px] font-bold hover:bg-brand-accent hover:text-white transition-colors">
+              Annuler
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function formatIsoDate(iso) {
@@ -2391,7 +2558,7 @@
       const timesContainer = document.getElementById("client-times-groups");
       timesContainer.innerHTML = dynamicGroups.map(group => {
         const slotsHtml = group.slots.map(time => {
-          const isTaken = appState.bookings.some(b => b.dateId === appState.selectedDateId && b.time === time);
+          const isTaken = appState.bookings.some(b => b.dateId === appState.selectedDateId && b.time === time && b.status !== "CANCELLED");
           const isSelected = appState.selectedTime === time;
 
           if (isTaken) {
@@ -2536,6 +2703,7 @@
     }
 
     function renderConfirmationView(booking) {
+      appState.lastCreatedBookingId = booking.id;
       document.getElementById("conf-ref-badge").textContent = `Réf. ${booking.id}`;
       document.getElementById("conf-service-label").textContent = booking.serviceName;
       document.getElementById("conf-date-label").textContent = `${booking.dateLabel} à ${booking.time}`;
@@ -2652,8 +2820,9 @@
 
     function setManagerFilter(filter) {
       appState.managerFilter = filter;
-      ["ALL", "PENDING", "CONFIRMED", "PRO"].forEach(f => {
+      ["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED", "PRO"].forEach(f => {
         const btn = document.getElementById(`filter-btn-${f}`);
+        if (!btn) return;
         if (f === filter) {
           btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-accent text-white transition-colors";
         } else {
@@ -2664,21 +2833,24 @@
     }
 
     function updateManagerView() {
-      const totalCount = appState.bookings.length;
+      const activeCount = appState.bookings.filter(b => b.status !== "CANCELLED").length;
       const pendingCount = appState.bookings.filter(b => b.status === "PENDING").length;
       const confirmedRevenue = appState.bookings
-        .filter(b => b.status === "CONFIRMED" && b.price)
+        .filter(b => (b.status === "CONFIRMED" || b.status === "COMPLETED") && b.price)
         .reduce((acc, b) => acc + b.price, 0);
 
-      document.getElementById("nav-pending-badge").textContent = pendingCount;
-      document.getElementById("kpi-total-count").textContent = totalCount;
+      const navBadge = document.getElementById("nav-pending-badge");
+      navBadge.textContent = pendingCount;
+      navBadge.classList.toggle("hidden", pendingCount === 0);
+
+      document.getElementById("kpi-total-count").textContent = activeCount;
       document.getElementById("kpi-pending-count").textContent = pendingCount;
       document.getElementById("kpi-revenue-total").textContent = formatPrice(confirmedRevenue);
 
       if (appState.isDelegatedCommission) {
         document.getElementById("kpi-commission-label").textContent = "Gestion Déléguée (10 %)";
         document.getElementById("kpi-commission-value").textContent = formatPrice(Math.round(confirmedRevenue * 0.1));
-        document.getElementById("kpi-commission-sub").textContent = "10 % par prestation confirmée";
+        document.getElementById("kpi-commission-sub").textContent = "10 % par prestation validée";
       } else {
         document.getElementById("kpi-commission-label").textContent = "Gestion Autonome Salon";
         document.getElementById("kpi-commission-value").textContent = "0 % commission";
@@ -2686,6 +2858,8 @@
       }
 
       renderManagerBookingsGrid();
+      renderClientMyBookings();
+      if (appState.clientStep === 2) renderStep2DateAndTime();
     }
 
     function renderManagerBookingsGrid() {
@@ -2693,6 +2867,8 @@
       const filtered = appState.bookings.filter(b => {
         if (appState.managerFilter === "PENDING") return b.status === "PENDING";
         if (appState.managerFilter === "CONFIRMED") return b.status === "CONFIRMED";
+        if (appState.managerFilter === "COMPLETED") return b.status === "COMPLETED";
+        if (appState.managerFilter === "CANCELLED") return b.status === "CANCELLED";
         if (appState.managerFilter === "PRO") return !!b.isPro;
         return true;
       });
@@ -2706,33 +2882,37 @@
         return;
       }
 
+      const statusMeta = {
+        PENDING: { label: "À chiffrer", badge: "bg-brand-accent-light text-brand-accent", border: "border-brand-accent/60" },
+        CONFIRMED: { label: "Validée", badge: "bg-brand-primary-tint text-brand-primary", border: "border-brand-subtle" },
+        COMPLETED: { label: "Terminée", badge: "bg-emerald-50 text-emerald-700 border border-emerald-200", border: "border-emerald-200" },
+        CANCELLED: { label: "Annulée", badge: "bg-gray-100 text-gray-500", border: "border-dashed border-gray-300 opacity-75" }
+      };
+
       grid.innerHTML = filtered.map(b => {
-        const isPending = b.status === "PENDING";
+        const meta = statusMeta[b.status] || statusMeta.CONFIRMED;
+        const canAct = b.status === "PENDING" || b.status === "CONFIRMED";
         return `
-          <article class="bg-white rounded-2xl border-2 ${isPending ? "border-brand-accent/60" : "border-brand-subtle"} p-5 shadow-xs flex flex-col justify-between gap-4">
+          <article class="bg-white rounded-2xl border-2 ${meta.border} p-5 shadow-xs flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <span class="font-mono text-[11px] font-bold text-brand-primary/60">${b.id} &bull; ${b.dateLabel}</span>
-                  <h3 class="font-bold text-base text-brand-primary mt-0.5">${b.clientName}</h3>
-                  <p class="text-xs font-semibold text-brand-accent">+221 ${b.clientPhone}</p>
+                  <h3 class="font-bold text-base text-brand-primary mt-0.5">${escapeHtml(b.clientName)}</h3>
+                  <p class="text-xs font-semibold text-brand-accent">+221 ${escapeHtml(b.clientPhone)}</p>
                   ${b.isPro ? `<p class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-accent text-white text-[10px] font-bold">PRO${b.company ? ` &bull; ${escapeHtml(b.company)}` : ""}</p>` : ""}
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                  isPending
-                    ? "bg-brand-accent-light text-brand-accent"
-                    : "bg-brand-primary-tint text-brand-primary"
-                }">
-                  ${isPending ? "À chiffrer" : "Confirmé"}
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${meta.badge}">
+                  ${meta.label}
                 </span>
               </div>
 
-              <div class="p-3 rounded-xl bg-brand-surface border border-brand-subtle flex items-center justify-between text-xs">
-                <div>
-                  <div class="font-bold text-brand-primary">${b.serviceName}</div>
+              <div class="p-3 rounded-xl bg-brand-surface border border-brand-subtle flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-brand-primary">${escapeHtml(b.serviceName)}</div>
                   <div class="text-brand-primary/70 mt-0.5">Horaire : <strong>${b.time}</strong></div>
                 </div>
-                <div class="text-right font-extrabold text-brand-primary">
+                <div class="text-right font-extrabold text-brand-primary shrink-0">
                   ${b.price ? formatPrice(b.price) : "Devis en attente"}
                 </div>
               </div>
@@ -2743,7 +2923,7 @@
                     <div class="flex items-center gap-3">
                       <img
                         src="${b.customImageUrl}"
-                        onclick="openPhotoLightbox('${b.customImageUrl}', '${b.clientName.replace(/'/g, "\\'")}')"
+                        onclick="openPhotoLightbox('${b.customImageUrl}', '${escapeHtml(b.clientName).replace(/&#39;/g, "\\'")}')"
                         alt="Modèle cliente"
                         class="w-16 h-16 rounded-xl object-cover border border-brand-subtle cursor-zoom-in shrink-0"
                       />
@@ -2758,7 +2938,7 @@
                     <div class="space-y-1">
                       <div class="text-[11px] font-bold text-brand-primary">Note vocale de la cliente :</div>
                       <audio controls src="${b.clientAudioUrl}" class="w-full h-8"></audio>
-                      ${b.clientTranscript ? `<p class="text-[11px] text-brand-primary/75 leading-snug">${b.clientTranscript}</p>` : ""}
+                      ${b.clientTranscript ? `<p class="text-[11px] text-brand-primary/75 leading-snug">${escapeHtml(b.clientTranscript)}</p>` : ""}
                     </div>
                   ` : ""}
                 </div>
@@ -2772,21 +2952,136 @@
               ` : ""}
             </div>
 
-            <div class="pt-3 border-t border-brand-subtle">
-              <button
-                type="button"
-                onclick="openManagerReplyModal('${b.id}')"
-                class="w-full py-2.5 px-3 rounded-xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5"
-              >
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
-                </svg>
-                <span>Répondre par vocal WhatsApp</span>
-              </button>
+            <div class="pt-3 border-t border-brand-subtle space-y-2">
+              ${b.status !== "CANCELLED" ? `
+                <button
+                  type="button"
+                  onclick="openManagerReplyModal('${b.id}')"
+                  class="w-full py-2.5 px-3 rounded-xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                  </svg>
+                  <span>Répondre par vocal WhatsApp</span>
+                </button>
+              ` : ""}
+              ${canAct ? `
+                <div class="grid ${b.status === "CONFIRMED" ? "grid-cols-3" : "grid-cols-2"} gap-1.5">
+                  ${b.status === "CONFIRMED" ? `
+                    <button type="button" onclick="completeBooking('${b.id}')" class="py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-600 hover:text-white transition-colors">
+                      Terminer
+                    </button>
+                  ` : ""}
+                  <button type="button" onclick="openRescheduleModal('${b.id}')" class="py-1.5 rounded-lg bg-brand-primary-tint text-brand-primary text-[11px] font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                    Reporter
+                  </button>
+                  <button type="button" onclick="askCancelBooking('${b.id}')" class="py-1.5 rounded-lg bg-brand-accent-light text-brand-accent text-[11px] font-bold hover:bg-brand-accent hover:text-white transition-colors">
+                    Annuler
+                  </button>
+                </div>
+              ` : ""}
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    function completeBooking(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      b.status = "COMPLETED";
+      updateManagerView();
+      showToast(`Prestation ${b.id} marquée comme terminée`);
+    }
+
+    function openRescheduleModal(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b || b.status === "CANCELLED" || b.status === "COMPLETED") return;
+
+      document.getElementById("resched-booking-id").value = b.id;
+      document.getElementById("resched-sub").textContent = `${b.serviceName} — Actuellement : ${b.dateLabel} à ${b.time}`;
+      const dateSel = document.getElementById("resched-date");
+      dateSel.innerHTML = DATES_LIST.map(d =>
+        `<option value="${d.id}" ${d.id === b.dateId ? "selected" : ""}>${d.fullLabel}</option>`
+      ).join("");
+      populateRescheduleTimes();
+
+      const modal = document.getElementById("modal-reschedule");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function populateRescheduleTimes() {
+      const bookingId = document.getElementById("resched-booking-id").value;
+      const dateId = document.getElementById("resched-date").value;
+      const allSlots = getDynamicTimeGroups().flatMap(g => g.slots);
+      const freeSlots = allSlots.filter(t =>
+        !appState.bookings.some(b => b.id !== bookingId && b.dateId === dateId && b.time === t && b.status !== "CANCELLED")
+      );
+
+      const timeSel = document.getElementById("resched-time");
+      const noSlots = document.getElementById("resched-no-slots");
+      const submitBtn = document.getElementById("resched-submit-btn");
+
+      if (freeSlots.length === 0) {
+        timeSel.innerHTML = "";
+        noSlots.classList.remove("hidden");
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50");
+      } else {
+        timeSel.innerHTML = freeSlots.map(t => `<option value="${t}">${t}</option>`).join("");
+        noSlots.classList.add("hidden");
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50");
+      }
+    }
+
+    function submitReschedule(event) {
+      event.preventDefault();
+      const bookingId = document.getElementById("resched-booking-id").value;
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+
+      const newDateId = document.getElementById("resched-date").value;
+      const newTime = document.getElementById("resched-time").value;
+      if (!newTime) return;
+
+      const dateObj = DATES_LIST.find(d => d.id === newDateId);
+      b.dateId = newDateId;
+      b.dateLabel = dateObj.fullLabel;
+      b.time = newTime;
+
+      closeAllModals();
+      if (appState.clientStep === 4 && appState.lastCreatedBookingId === b.id) {
+        renderConfirmationView(b);
+      }
+      updateManagerView();
+      showToast(`Rendez-vous reporté au ${b.dateLabel} à ${b.time}`);
+    }
+
+    function askCancelBooking(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+      openConfirmModal(
+        "Annuler ce rendez-vous ?",
+        `Le créneau du ${b.dateLabel} à ${b.time} sera immédiatement libéré pour d'autres clientes.`,
+        () => {
+          b.status = "CANCELLED";
+          updateManagerView();
+          if (appState.clientStep === 4 && appState.lastCreatedBookingId === b.id) {
+            setClientStep(1);
+          }
+          showToast("Rendez-vous annulé — créneau libéré");
+        }
+      );
+    }
+
+    function rescheduleActiveClientBooking() {
+      if (appState.lastCreatedBookingId) openRescheduleModal(appState.lastCreatedBookingId);
+    }
+
+    function cancelActiveClientBooking() {
+      if (appState.lastCreatedBookingId) askCancelBooking(appState.lastCreatedBookingId);
     }
 
     // -------------------------------------------------------------------------
@@ -3028,9 +3323,11 @@
               </div>
               ${off.description ? `<p class="text-xs text-brand-primary/70">${escapeHtml(off.description)}</p>` : ""}
               <div class="p-3 rounded-xl bg-brand-surface border border-brand-subtle text-xs space-y-1">
-                <div class="flex justify-between"><span class="opacity-65">Tarif pro</span><strong class="text-brand-primary">${offerPriceText(off)}</strong></div>
+                ${off.priceType === "fixed" && offerOriginalPrice(off) ? `<div class="flex justify-between"><span class="opacity-65">Ancien tarif</span><span class="line-through text-brand-primary/50">${formatPrice(offerOriginalPrice(off))}</span></div>` : ""}
+                <div class="flex justify-between"><span class="opacity-65">Tarif pro</span><strong class="text-brand-accent">${offerPriceText(off)}</strong></div>
+                ${off.duration ? `<div class="flex justify-between"><span class="opacity-65">Durée / Validité</span><strong class="text-brand-primary">${escapeHtml(off.duration)}</strong></div>` : ""}
                 <div class="flex justify-between"><span class="opacity-65">Minimum</span><strong class="text-brand-primary">${off.minQty || 1} pers.</strong></div>
-                <div class="flex justify-between"><span class="opacity-65">Validité</span><strong class="text-brand-primary">${off.validUntil ? formatIsoDate(off.validUntil) : "Sans limite"}</strong></div>
+                <div class="flex justify-between"><span class="opacity-65">Date limite</span><strong class="text-brand-primary">${off.validUntil ? formatIsoDate(off.validUntil) : "Sans limite"}</strong></div>
                 <div class="flex justify-between"><span class="opacity-65">Réservations</span><strong class="text-brand-primary">${bookingsCount}</strong></div>
               </div>
               ${included.length ? `
@@ -3048,6 +3345,8 @@
       }).join("");
     }
 
+    let offerFormImage = null;
+
     function openOfferModal(offerId = null) {
       const off = offerId ? OFFERS.find(o => o.id === offerId) : null;
       document.getElementById("off-form").reset();
@@ -3056,8 +3355,14 @@
       document.getElementById("off-submit-label").textContent = off ? "Enregistrer les modifications" : "Publier l'offre";
 
       document.getElementById("off-title").value = off ? off.title : "";
-      document.getElementById("off-target").value = off ? off.target : "Coiffeuses & salons partenaires";
+      const targetSel = document.getElementById("off-target");
+      if (off && ![...targetSel.options].some(o => o.value === off.target)) {
+        targetSel.add(new Option(off.target, off.target));
+      }
+      targetSel.value = off ? off.target : "Pack VIP";
+      document.getElementById("off-duration").value = off ? (off.duration || "") : "";
       document.getElementById("off-description").value = off ? (off.description || "") : "";
+      document.getElementById("off-original-price").value = off && off.originalPrice ? off.originalPrice : "";
       document.getElementById("off-price").value = off && off.price ? off.price : "";
       document.getElementById("off-price-unit").value = off ? off.priceUnit : "flat";
       document.getElementById("off-min-qty").value = off ? (off.minQty || 1) : 1;
@@ -3065,6 +3370,10 @@
       document.getElementById("off-active").checked = off ? off.active !== false : true;
       document.querySelector(`input[name="off-price-type"][value="${off ? off.priceType : "fixed"}"]`).checked = true;
       onOfferPriceTypeChange();
+
+      offerFormImage = off ? (off.imageUrl || null) : null;
+      document.getElementById("off-image-url").value = off && off.imageUrl && !String(off.imageUrl).startsWith("data:") ? off.imageUrl : "";
+      updateOfferImagePreview();
 
       const selected = off ? (off.serviceIds || []) : [];
       document.getElementById("off-services-list").innerHTML = SERVICES.length
@@ -3081,6 +3390,34 @@
       modal.classList.add("flex");
     }
 
+    function onOfferImageFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        offerFormImage = e.target.result;
+        document.getElementById("off-image-url").value = "";
+        updateOfferImagePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onOfferImageUrl() {
+      const url = document.getElementById("off-image-url").value.trim();
+      offerFormImage = url || null;
+      updateOfferImagePreview();
+    }
+
+    function updateOfferImagePreview() {
+      const img = document.getElementById("off-image-preview");
+      if (offerFormImage) {
+        img.src = offerFormImage;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+    }
+
     function onOfferPriceTypeChange() {
       const type = document.querySelector('input[name="off-price-type"]:checked').value;
       document.getElementById("off-price-fields").classList.toggle("hidden", type === "quote");
@@ -3090,6 +3427,7 @@
       event.preventDefault();
       const priceType = document.querySelector('input[name="off-price-type"]:checked').value;
       const price = parseInt(document.getElementById("off-price").value, 10);
+      const origRaw = parseInt(document.getElementById("off-original-price").value, 10);
       if (priceType === "fixed" && (isNaN(price) || price < 500)) {
         showToast("Indiquez le tarif professionnel en FCFA (ou choisissez « Sur devis »).");
         return;
@@ -3098,13 +3436,16 @@
       const data = {
         title: document.getElementById("off-title").value.trim(),
         target: document.getElementById("off-target").value,
+        duration: document.getElementById("off-duration").value.trim(),
         description: document.getElementById("off-description").value.trim(),
         serviceIds: [...document.querySelectorAll(".off-service-cb:checked")].map(cb => cb.value),
         priceType,
+        originalPrice: priceType === "fixed" && !isNaN(origRaw) && origRaw > price ? origRaw : null,
         price: priceType === "fixed" ? price : null,
         priceUnit: document.getElementById("off-price-unit").value,
         minQty: Math.max(1, parseInt(document.getElementById("off-min-qty").value, 10) || 1),
         validUntil: document.getElementById("off-valid-until").value,
+        imageUrl: offerFormImage || "",
         active: document.getElementById("off-active").checked
       };
 
@@ -3265,7 +3606,12 @@
         ).join("") + `</optgroup>` +
         (getActiveOffers().length ? `<optgroup label="Offres professionnelles">` +
           getActiveOffers().map(o => `<option value="${o.id}">PRO : ${escapeHtml(o.title)} — ${offerPriceText(o)}</option>`).join("") +
-          `</optgroup>` : "");
+          `</optgroup>` : "") +
+        `<optgroup label="Sur mesure"><option value="__custom">Modèle apporté par la cliente (description libre)…</option></optgroup>`;
+      document.getElementById("w-custom-desc").value = "";
+      document.getElementById("w-custom-price").value = "";
+      onWalkinServiceChange();
+
       document.getElementById("w-date").innerHTML = DATES_LIST.map(d =>
         `<option value="${d.id}">${d.fullLabel}</option>`
       ).join("");
@@ -3279,6 +3625,12 @@
       modal.classList.add("flex");
     }
 
+    function onWalkinServiceChange() {
+      const isCustom = document.getElementById("w-service").value === "__custom";
+      document.getElementById("w-custom-wrap").classList.toggle("hidden", !isCustom);
+      document.getElementById("w-custom-desc").required = isCustom;
+    }
+
     function submitWalkinBooking(event) {
       event.preventDefault();
       const name = document.getElementById("w-name").value.trim();
@@ -3286,33 +3638,60 @@
       const serviceId = document.getElementById("w-service").value;
       const dateId = document.getElementById("w-date").value;
       const time = document.getElementById("w-time").value;
-
-      const srv = SERVICES.find(s => s.id === serviceId);
-      const off = srv ? null : OFFERS.find(o => o.id === serviceId);
-      if (!srv && !off) {
-        showToast("Choisissez une prestation ou une offre.");
-        return;
-      }
       const dateObj = DATES_LIST.find(d => d.id === dateId);
-      const offPrice = off ? offerTotal(off, off.minQty || 1) : null;
 
-      appState.bookings.unshift({
-        id: "BF-" + Math.floor(400 + Math.random() * 590),
-        clientName: name,
-        clientPhone: phone,
-        dateId,
-        dateLabel: dateObj.fullLabel,
-        time,
-        isCustom: false,
-        isPro: !!off,
-        company: "",
-        serviceName: srv ? serviceLabel(srv) : `Offre Pro : ${off.title}`,
-        price: srv ? srv.price : offPrice,
-        status: srv || offPrice ? "CONFIRMED" : "PENDING",
-        customImageUrl: null,
-        clientAudioUrl: null,
-        managerReplyAudioUrl: null
-      });
+      if (serviceId === "__custom") {
+        const desc = document.getElementById("w-custom-desc").value.trim();
+        if (!desc) {
+          showToast("Décrivez le modèle apporté par la cliente.");
+          return;
+        }
+        const customPrice = parseInt(document.getElementById("w-custom-price").value, 10);
+        const hasPrice = !isNaN(customPrice) && customPrice > 0;
+        appState.bookings.unshift({
+          id: "BF-" + Math.floor(400 + Math.random() * 590),
+          clientName: name,
+          clientPhone: phone,
+          dateId,
+          dateLabel: dateObj.fullLabel,
+          time,
+          isCustom: true,
+          isPro: false,
+          company: "",
+          serviceName: `Sur mesure : ${desc}`,
+          price: hasPrice ? customPrice : null,
+          status: hasPrice ? "CONFIRMED" : "PENDING",
+          customImageUrl: null,
+          clientAudioUrl: null,
+          managerReplyAudioUrl: null
+        });
+      } else {
+        const srv = SERVICES.find(s => s.id === serviceId);
+        const off = srv ? null : OFFERS.find(o => o.id === serviceId);
+        if (!srv && !off) {
+          showToast("Choisissez une prestation ou une offre.");
+          return;
+        }
+        const offPrice = off ? offerTotal(off, off.minQty || 1) : null;
+
+        appState.bookings.unshift({
+          id: "BF-" + Math.floor(400 + Math.random() * 590),
+          clientName: name,
+          clientPhone: phone,
+          dateId,
+          dateLabel: dateObj.fullLabel,
+          time,
+          isCustom: false,
+          isPro: !!off,
+          company: "",
+          serviceName: srv ? serviceLabel(srv) : `Offre Pro : ${off.title}`,
+          price: srv ? srv.price : offPrice,
+          status: srv || offPrice ? "CONFIRMED" : "PENDING",
+          customImageUrl: null,
+          clientAudioUrl: null,
+          managerReplyAudioUrl: null
+        });
+      }
 
       event.target.reset();
       closeAllModals();
@@ -3329,7 +3708,7 @@
     }
 
     function closeAllModals() {
-      ["modal-manager-reply", "modal-walkin", "modal-lightbox", "modal-service", "modal-offer"].forEach(id => {
+      ["modal-manager-reply", "modal-walkin", "modal-lightbox", "modal-service", "modal-offer", "modal-reschedule"].forEach(id => {
         const el = document.getElementById(id);
         el.classList.add("hidden");
         el.classList.remove("flex");
