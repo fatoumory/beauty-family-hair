@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Family Hair — Maison de Coiffure &amp; Réservation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Polices éditoriales rares et captivantes : Italiana & Cinzel Decorative associées à Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4B1E5C;
+      --primary-dark: #2F103B;
+      --primary-light: #6B3280;
+      --primary-tint: #F7F1FA;
+      --primary-border: #E5D4EC;
+      --accent: #D92B7A;
+      --accent-soft: #E85D9C;
+      --accent-light: #FCEAF2;
+      --accent-border: #F5C2D8;
+      --surface-bg: #FCF9FD;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EFE7F4;
+      color: var(--primary-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Italiana', Georgia, serif; }
+    .font-crest { font-family: 'Cinzel Decorative', serif; }
+
+    /* Utilitaires dynamiques liés aux variables CSS du salon */
+    .bg-brand-primary { background-color: var(--primary); }
+    .bg-brand-primary-dark { background-color: var(--primary-dark); }
+    .bg-brand-primary-tint { background-color: var(--primary-tint); }
+    .text-brand-primary { color: var(--primary); }
+    .text-brand-primary-dark { color: var(--primary-dark); }
+    .border-brand-primary { border-color: var(--primary); }
+    .border-brand-subtle { border-color: var(--primary-border); }
+
+    .bg-brand-accent { background-color: var(--accent); }
+    .bg-brand-accent-light { background-color: var(--accent-light); }
+    .text-brand-accent { color: var(--accent); }
+    .text-brand-accent-soft { color: var(--accent-soft); }
+    .border-brand-accent { border-color: var(--accent); }
+    .border-brand-accent-subtle { border-color: var(--accent-border); }
+    .bg-brand-surface { background-color: var(--surface-bg); }
+
+    .bg-brand-header-grad {
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+    }
+    .bg-brand-accent-grad {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+    }
+    .bg-brand-card-grad {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-light) 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .phone-scroll::-webkit-scrollbar { width: 4px; }
+    .phone-scroll::-webkit-scrollbar-thumb { background: var(--primary-border); border-radius: 9999px; }
+
+    /* Châssis Smartphone réaliste (395px sur desktop, plein écran sur mobile) */
+    .smartphone-chassis {
+      width: 100%;
+      max-width: 395px;
+      height: 830px;
+      max-height: calc(100vh - 84px);
+      border-radius: 44px;
+      border: 10px solid var(--primary-dark);
+      box-shadow: 0 28px 60px -14px rgba(37, 11, 46, 0.35), 0 0 0 2px var(--primary-light);
+      background-color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @media (max-width: 440px) {
+      .smartphone-chassis {
+        max-width: 100%;
+        height: calc(100vh - 54px);
+        max-height: none;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    /* Cadrage exact du portrait fourni (masque la bande inférieure sans retoucher l'image) */
+    .founder-portrait-crop {
+      object-fit: cover;
+      object-position: center 14%;
+      transform: scale(1.13);
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      animation: eqPulse 0.72s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.14s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.28s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.42s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.56s; }
+
+    @keyframes recGlow {
+      0% { box-shadow: 0 0 0 0 rgba(217, 43, 122, 0.48); }
+      70% { box-shadow: 0 0 0 13px rgba(217, 43, 122, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 43, 122, 0); }
+    }
+    .rec-pulse { animation: recGlow 1.5s infinite; }
+
+    .fade-in { animation: fadeIn 0.24s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- BARRE SUPÉRIEURE DE BASCULE : VUE CLIENTE / ESPACE DIRECTION          -->
+  <!-- ===================================================================== -->
+  <nav class="w-full bg-brand-primary-dark text-white border-b border-white/10 sticky top-0 z-50 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-brand-accent-grad flex items-center justify-center font-crest font-bold text-white text-xs shadow-sm">
+          BF
+        </div>
+        <div>
+          <span class="font-display text-base tracking-wider text-white">Beauty Family Hair</span>
+          <span class="hidden md:inline text-[11px] text-white/70 ml-2.5">Maison de Coiffure &amp; Réservation</span>
+        </div>
+      </div>
+
+      <div class="inline-flex bg-black/25 p-1 rounded-xl border border-white/15" role="tablist">
+        <button
+          id="nav-btn-client"
+          onclick="switchAppMode('client')"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-brand-accent text-white shadow-sm flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+          <span>Vue Cliente (Smartphone)</span>
+        </button>
+
+        <button
+          id="nav-btn-manager"
+          onclick="switchAppMode('manager')"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-white/75 hover:text-white flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+          </svg>
+          <span>Espace Direction</span>
+          <span id="nav-pending-badge" class="bg-brand-accent text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">1</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 1 : VUE CLIENTE (CADRE SMARTPHONE RÉALISTE 395PX)                 -->
+  <!-- ===================================================================== -->
+  <section id="mode-client" class="flex-1 flex items-center justify-center p-0 sm:p-5">
+    <div class="smartphone-chassis">
+
+      <!-- Barre d'état mobile -->
+      <div class="bg-brand-primary text-white px-6 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-semibold select-none shrink-0">
+        <span>19:40</span>
+        <div class="w-20 h-4 bg-brand-primary-dark rounded-full mx-auto"></div>
+        <div class="flex items-center gap-1.5">
+          <span>4G+</span>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M2 18h20v2H2v-2zm2-4h16v2H4v-2zm3-4h10v2H7v-2zm3-4h4v2h-4V6z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- En-tête éditorial avec Médaillon Portrait de la Propriétaire & Haut-Parleur de Consigne -->
+      <header class="bg-brand-header-grad text-white px-4 pt-3 pb-4 shrink-0">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Médaillon portrait exact fourni par l'utilisatrice -->
+            <div class="relative shrink-0">
+              <div class="w-14 h-14 rounded-full p-0.5 bg-brand-accent-grad shadow-md">
+                <div class="w-full h-full rounded-full overflow-hidden border-2 border-white/25 bg-black/20">
+                  <img
+                    src="image_d03c01.jpg"
+                    alt="Propriétaire Beauty Family Hair"
+                    onerror="this.src='https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=85'"
+                    class="w-full h-full founder-portrait-crop"
+                  />
+                </div>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-brand-accent border-2 border-white" title="Salon ouvert"></span>
+            </div>
+
+            <div class="min-w-0">
+              <span class="text-[9px] uppercase tracking-[0.22em] text-brand-accent-soft font-bold block">
+                Maison de Coiffure
+              </span>
+              <h1 class="font-crest text-[16px] leading-tight tracking-wide text-white truncate mt-0.5">
+                Beauty Family Hair
+              </h1>
+              <p id="header-hours-badge" class="text-[11px] text-white/75 mt-0.5 truncate">
+                Dakar &bull; 09:30 – 19:00
+              </p>
+            </div>
+          </div>
+
+          <!-- Bouton Haut-Parleur en haut de l'écran : lit la consigne de l'étape active -->
+          <button
+            type="button"
+            id="top-speaker-btn"
+            onclick="toggleStepSpeaker()"
+            title="Écouter la consigne de l'étape"
+            aria-label="Écouter la consigne de l'étape"
+            class="w-10 h-10 rounded-full bg-brand-accent-grad text-white flex items-center justify-center shrink-0 shadow-md hover:opacity-95 transition-transform active:scale-95 border border-white/25"
+          >
+            <svg id="guide-icon-speaker" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+            </svg>
+            <span id="guide-icon-wave" class="hidden items-center gap-0.5 h-3.5">
+              <span class="w-0.5 h-full bg-white rounded-full eq-bar"></span>
+              <span class="w-0.5 h-full bg-white rounded-full eq-bar"></span>
+              <span class="w-0.5 h-full bg-white rounded-full eq-bar"></span>
+              <span class="w-0.5 h-full bg-white rounded-full eq-bar"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Bandeau d'instruction vocale interactive (Wolof / Français) -->
+        <div class="mt-3 p-2.5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="toggleStepSpeaker()"
+            class="flex items-center gap-2 text-left flex-1 min-w-0"
+          >
+            <div class="min-w-0">
+              <div id="guide-heading" class="text-xs font-bold text-white truncate">Consigne vocale de l'étape</div>
+              <div id="guide-subtext" class="text-[10.5px] text-white/80 truncate">Touchez le haut-parleur en haut de l'écran</div>
+            </div>
+          </button>
+
+          <div class="inline-flex rounded-xl bg-black/25 p-0.5 border border-white/15 shrink-0">
+            <button
+              type="button"
+              id="lang-btn-wo"
+              onclick="setGuideLanguage('WO')"
+              class="px-2 py-1 rounded-lg text-[10px] font-bold bg-brand-accent text-white transition-colors"
+            >
+              Wolof
+            </button>
+            <button
+              type="button"
+              id="lang-btn-fr"
+              onclick="setGuideLanguage('FR')"
+              class="px-2 py-1 rounded-lg text-[10px] font-bold text-white/75 hover:text-white transition-colors"
+            >
+              Français
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Barre de progression visuelle -->
+      <div id="phone-stepper" class="bg-brand-primary-tint px-4 py-2.5 border-b border-brand-subtle flex items-center justify-between text-[11px] shrink-0">
+        <button onclick="setClientStep(1)" id="p-step-1" class="flex items-center gap-1.5 font-bold text-brand-primary">
+          <span class="w-5 h-5 rounded-full bg-brand-accent text-white flex items-center justify-center text-[10px]">1</span>
+          <span>Coiffure</span>
+        </button>
+        <span class="h-px flex-1 bg-brand-subtle mx-2"></span>
+        <button onclick="setClientStep(2)" id="p-step-2" class="flex items-center gap-1.5 font-semibold opacity-50 text-brand-primary">
+          <span class="w-5 h-5 rounded-full bg-white border border-brand-subtle text-brand-primary flex items-center justify-center text-[10px]">2</span>
+          <span>Créneau</span>
+        </button>
+        <span class="h-px flex-1 bg-brand-subtle mx-2"></span>
+        <button onclick="setClientStep(3)" id="p-step-3" class="flex items-center gap-1.5 font-semibold opacity-50 text-brand-primary">
+          <span class="w-5 h-5 rounded-full bg-white border border-brand-subtle text-brand-primary flex items-center justify-center text-[10px]">3</span>
+          <span>Validation</span>
+        </button>
+      </div>
+
+      <!-- Corps défilant du smartphone -->
+      <div id="phone-body" class="flex-1 overflow-y-auto phone-scroll bg-brand-surface p-4">
+
+        <!-- =============================================================== -->
+        <!-- ÉTAPE 1 : MODÈLE SUR MESURE, PILULES CATÉGORIES & CATALOGUE HD  -->
+        <!-- =============================================================== -->
+        <div id="client-view-1" class="space-y-4 fade-in">
+          <!-- Carte Haute Couture : J'ai mon propre modèle -->
+          <div
+            onclick="openCustomModelSection()"
+            class="relative overflow-hidden rounded-2xl bg-brand-card-grad text-white p-4 shadow-md cursor-pointer border border-brand-accent/60 hover:border-brand-accent transition-all group"
+          >
+            <div class="flex items-center justify-between gap-3 relative z-10">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-brand-accent-grad text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-brand-accent text-white text-[9px] font-bold uppercase tracking-widest">
+                    Création Sur Mesure
+                  </span>
+                  <h2 class="font-display text-lg text-white mt-1 tracking-wide">J'ai mon propre modèle</h2>
+                  <p class="text-[11px] text-white/80 mt-0.5">Importez une photo et expliquez librement au micro</p>
+                </div>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-brand-accent-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilules de filtrage par catégorie (Toutes, Tresses, Perruques, Soins) -->
+          <div class="space-y-2.5 pt-0.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-base text-brand-primary tracking-wide font-bold">Prestations Signatures</h3>
+              <span class="text-[11px] text-brand-accent font-semibold">Touchez une photo</span>
+            </div>
+
+            <div id="client-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <!-- Injecté par JS -->
+            </div>
+          </div>
+
+          <!-- Liste visuelle des prestations avec photographies HD -->
+          <div id="client-services-container" class="space-y-3">
+            <!-- Injecté par JS -->
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ÉTAPE 1B : MODÈLE SUR MESURE (PHOTO + VOCAL SANS LIMITE)        -->
+        <!-- =============================================================== -->
+        <div id="client-view-custom" class="hidden space-y-4 fade-in">
+          <button onclick="setClientStep(1)" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-accent">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+            <span>Retour aux prestations</span>
+          </button>
+
+          <div>
+            <h2 class="font-display text-2xl text-brand-primary tracking-wide">Votre Modèle d'Inspiration</h2>
+            <p class="text-xs text-brand-primary/75 mt-0.5">Partagez la coiffure souhaitée et expliquez vos préférences à la fondatrice.</p>
+          </div>
+
+          <!-- Bloc 1 : Importation Photo -->
+          <div class="p-3.5 rounded-2xl bg-white border border-brand-subtle space-y-2.5 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-primary flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[10px] flex items-center justify-center">1</span>
+                <span>Photo de la coiffure</span>
+              </span>
+              <button
+                type="button"
+                onclick="useSampleHairstylePhoto()"
+                class="text-[11px] font-bold text-brand-accent hover:underline"
+              >
+                Charger un exemple
+              </button>
+            </div>
+
+            <input type="file" id="custom-image-file" accept="image/*" class="hidden" onchange="onCustomImageSelected(event)" />
+
+            <div
+              onclick="document.getElementById('custom-image-file').click()"
+              class="border-2 border-dashed border-brand-subtle hover:border-brand-accent rounded-xl p-4 text-center cursor-pointer bg-brand-primary-tint/40 transition-colors"
+            >
+              <div id="custom-img-empty" class="py-1">
+                <div class="w-11 h-11 rounded-full bg-brand-accent-light text-brand-accent mx-auto flex items-center justify-center mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                  </svg>
+                </div>
+                <div class="text-xs font-bold text-brand-primary">Touchez pour choisir une photo</div>
+                <div class="text-[10px] text-brand-primary/60 mt-0.5">Capture d'écran ou galerie téléphone</div>
+              </div>
+
+              <div id="custom-img-filled" class="hidden">
+                <img id="custom-img-preview" src="" alt="Aperçu modèle" class="w-full h-44 object-cover rounded-xl border border-brand-subtle" />
+                <div class="text-[11px] font-semibold text-brand-accent mt-2">Touchez la photo pour la remplacer</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloc 2 : Enregistreur Vocal SANS LIMITE DE DURÉE -->
+          <div class="p-3.5 rounded-2xl bg-white border border-brand-subtle space-y-3 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-primary flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[10px] flex items-center justify-center">2</span>
+                <span>Message vocal (Wolof / Français)</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-brand-accent-light text-brand-accent text-[10px] font-bold">
+                Sans limite de durée
+              </span>
+            </div>
+
+            <!-- État initial -->
+            <div id="c-rec-idle" class="flex flex-col items-center py-2 text-center">
+              <button
+                type="button"
+                onclick="startUnlimitedRecorder('clientCustom')"
+                class="w-16 h-16 rounded-full bg-brand-accent-grad hover:opacity-95 text-white flex items-center justify-center shadow-md transition-transform active:scale-95"
+                aria-label="Commencer l'enregistrement vocal"
+              >
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                </svg>
+              </button>
+              <span class="text-xs font-bold text-brand-primary mt-2.5">Appuyez sur le micro pour expliquer</span>
+              <span class="text-[10px] text-brand-primary/65 mt-0.5">Prenez tout le temps nécessaire pour décrire votre coiffure</span>
+            </div>
+
+            <!-- État enregistrement actif -->
+            <div id="c-rec-active" class="hidden flex-col items-center py-2 text-center">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1 h-6">
+                  <span class="w-1 h-full bg-brand-accent rounded-full eq-bar"></span>
+                  <span class="w-1 h-full bg-brand-primary rounded-full eq-bar"></span>
+                  <span class="w-1 h-full bg-brand-accent rounded-full eq-bar"></span>
+                  <span class="w-1 h-full bg-brand-primary rounded-full eq-bar"></span>
+                  <span class="w-1 h-full bg-brand-accent rounded-full eq-bar"></span>
+                </div>
+                <span id="c-rec-timer" class="font-mono text-lg font-bold text-brand-primary">00:00</span>
+              </div>
+              <p class="text-[10px] text-brand-accent font-semibold mt-1">Enregistrement libre en cours...</p>
+              <button
+                type="button"
+                onclick="stopUnlimitedRecorder('clientCustom')"
+                class="mt-3 px-5 py-2.5 rounded-full bg-brand-primary text-white text-xs font-bold flex items-center gap-2 rec-pulse"
+              >
+                <span class="w-3 h-3 rounded-sm bg-brand-accent inline-block"></span>
+                <span>Terminer le message vocal</span>
+              </button>
+            </div>
+
+            <!-- État vocal prêt -->
+            <div id="c-rec-done" class="hidden space-y-2">
+              <div class="p-2.5 rounded-xl bg-brand-primary-tint border border-brand-subtle">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="c-rec-done-label" class="text-[11px] font-bold text-brand-primary">Note vocale prête</span>
+                  <button
+                    type="button"
+                    onclick="deleteUnlimitedRecorder('clientCustom')"
+                    class="text-[11px] font-bold text-brand-accent hover:underline flex items-center gap-1"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    <span>Recommencer</span>
+                  </button>
+                </div>
+                <audio id="c-rec-audio-player" controls class="w-full h-9"></audio>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="proceedFromCustomModel()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            <span>Choisir le jour et l'heure</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ÉTAPE 2 : CALENDRIER 7 JOURS & CRÉNEAUX VISUELS DYNAMIQUES      -->
+        <!-- =============================================================== -->
+        <div id="client-view-2" class="hidden space-y-4 fade-in">
+          <button onclick="backFromStep2()" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-accent">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+            <span>Changer de prestation</span>
+          </button>
+
+          <div id="step2-service-summary" class="p-3 rounded-2xl bg-white border border-brand-subtle flex items-center justify-between gap-2.5 shadow-xs">
+          </div>
+
+          <div>
+            <h3 class="font-display text-base font-bold text-brand-primary mb-2">1. Sélectionnez le jour</h3>
+            <div id="client-dates-row" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              <!-- Ruban horizontal 7 jours injecté par JS -->
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-base font-bold text-brand-primary">2. Sélectionnez votre créneau</h3>
+              <span id="step2-open-range" class="text-[10px] font-semibold text-brand-primary/65"></span>
+            </div>
+            <div id="client-times-groups" class="space-y-3">
+              <!-- Créneaux générés dynamiquement selon les réglages du salon -->
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ÉTAPE 3 : VALIDATION ACCESSIBLE (TÉLÉPHONE + PRÉNOM VOCAL)      -->
+        <!-- =============================================================== -->
+        <div id="client-view-3" class="hidden space-y-4 fade-in">
+          <button onclick="setClientStep(2)" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-accent">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+            <span>Modifier le créneau</span>
+          </button>
+
+          <div class="p-4 rounded-2xl bg-brand-card-grad text-white space-y-1.5 shadow-sm">
+            <div class="text-[10px] uppercase tracking-widest text-brand-accent-soft font-bold">Récapitulatif</div>
+            <div id="step3-title" class="font-display text-lg text-white tracking-wide"></div>
+            <div id="step3-datetime" class="text-xs text-white/80 font-semibold"></div>
+            <div class="pt-2.5 mt-2 border-t border-white/15 flex items-center justify-between text-xs">
+              <span class="text-white/75">Tarif estimé</span>
+              <span id="step3-price" class="font-bold text-white"></span>
+            </div>
+          </div>
+
+          <form onsubmit="submitClientBooking(event)" class="space-y-3.5">
+            <div class="p-3.5 rounded-2xl bg-white border border-brand-subtle shadow-xs">
+              <label for="c-phone-input" class="block text-xs font-bold text-brand-primary mb-1.5">
+                Numéro WhatsApp <span class="text-brand-accent">*</span>
+              </label>
+              <div class="flex rounded-xl border-2 border-brand-subtle focus-within:border-brand-accent overflow-hidden">
+                <span class="px-3 py-2.5 bg-brand-primary-tint text-brand-primary font-bold text-sm border-r border-brand-subtle select-none">
+                  +221
+                </span>
+                <input
+                  type="tel"
+                  inputmode="numeric"
+                  id="c-phone-input"
+                  required
+                  placeholder="77 000 00 00"
+                  class="w-full px-3 py-2.5 text-base font-bold text-brand-primary placeholder:opacity-30 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white border border-brand-subtle space-y-2.5 shadow-xs">
+              <label for="c-name-input" class="block text-xs font-bold text-brand-primary">
+                Votre prénom <span class="opacity-60 font-normal">(écrit ou dicté au micro)</span>
+              </label>
+
+              <input
+                type="text"
+                id="c-name-input"
+                placeholder="Ex : Sokhna Diop"
+                class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary placeholder:opacity-40 focus:outline-none focus:border-brand-accent"
+              />
+
+              <div id="name-rec-idle">
+                <button
+                  type="button"
+                  onclick="startUnlimitedRecorder('clientName')"
+                  class="w-full py-2.5 px-3 rounded-xl bg-brand-accent-light border border-brand-accent-subtle text-brand-accent font-bold text-xs flex items-center justify-center gap-2 hover:bg-brand-accent hover:text-white transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                  </svg>
+                  <span>Enregistrer mon prénom au micro</span>
+                </button>
+              </div>
+
+              <div id="name-rec-active" class="hidden p-2.5 rounded-xl bg-brand-primary-tint border border-brand-accent flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-accent animate-ping"></span>
+                  <span id="name-rec-timer" class="font-mono text-xs font-bold text-brand-primary">00:00</span>
+                  <span class="text-[11px] text-brand-primary/80">Dites votre nom...</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="stopUnlimitedRecorder('clientName')"
+                  class="px-3 py-1 rounded-lg bg-brand-primary text-white text-xs font-bold"
+                >
+                  Valider
+                </button>
+              </div>
+
+              <div id="name-rec-done" class="hidden p-2 rounded-xl bg-brand-primary-tint border border-brand-subtle space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-brand-primary">Prénom vocal enregistré</span>
+                  <button type="button" onclick="deleteUnlimitedRecorder('clientName')" class="text-brand-accent font-bold">Effacer</button>
+                </div>
+                <audio id="name-rec-audio-player" controls class="w-full h-8"></audio>
+              </div>
+            </div>
+
+            <div id="c-form-error" class="hidden p-2.5 rounded-xl bg-brand-accent-light border border-brand-accent text-xs font-semibold text-brand-accent"></div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-4 rounded-2xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-sm shadow-md transition-all"
+            >
+              Confirmer mon rendez-vous
+            </button>
+          </form>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ÉTAPE 4 : CONFIRMATION & ENVOI DIRECT WHATSAPP                  -->
+        <!-- =============================================================== -->
+        <div id="client-view-4" class="hidden space-y-4 fade-in">
+          <div class="p-5 rounded-2xl bg-white border border-brand-subtle shadow-sm text-center space-y-3.5">
+            <div class="w-14 h-14 rounded-full bg-brand-primary text-white mx-auto flex items-center justify-center shadow-sm">
+              <svg class="w-7 h-7 text-brand-accent-soft" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+            </div>
+
+            <div>
+              <span id="conf-ref-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-primary-tint text-brand-primary font-mono text-[11px] font-bold"></span>
+              <h2 class="font-display text-2xl text-brand-primary mt-1.5">Demande Enregistrée</h2>
+              <p id="conf-subtitle" class="text-xs text-brand-primary/75 mt-1"></p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brand-surface border border-brand-subtle text-left space-y-2 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="opacity-65">Prestation</span>
+                <span id="conf-service-label" class="font-bold text-brand-primary text-right"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-65">Date &amp; Heure</span>
+                <span id="conf-date-label" class="font-bold text-brand-primary text-right"></span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-65">Tarif</span>
+                <span id="conf-price-label" class="font-bold text-brand-accent text-right"></span>
+              </div>
+            </div>
+
+            <a
+              id="conf-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-4 rounded-2xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Envoyer sur WhatsApp au salon</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="switchAppMode('manager')"
+              class="w-full py-2.5 px-3 rounded-xl bg-brand-primary-tint text-brand-primary font-bold text-xs hover:bg-brand-primary hover:text-white transition-colors"
+            >
+              Ouvrir l'Espace Direction &rarr;
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="resetClientBooking()"
+            class="w-full py-2 text-xs font-bold text-brand-primary/70 hover:text-brand-accent underline underline-offset-4"
+          >
+            Effectuer une nouvelle réservation
+          </button>
+        </div>
+      </div>
+
+      <!-- Pied de smartphone sobre -->
+      <footer class="bg-white border-t border-brand-subtle px-4 py-2 text-center text-[10px] text-brand-primary/65 shrink-0">
+        Beauty Family Hair &bull; Dakar &bull; Réservation en ligne
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 2 : VUE GÉRANTE (ESPACE DIRECTION ADAPTATIF PLEIN ÉCRAN)         -->
+  <!-- ===================================================================== -->
+  <section id="mode-manager" class="hidden flex-1 bg-brand-surface fade-in">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- En-tête Direction avec portrait & sélecteur de formule commerciale -->
+      <div class="bg-white rounded-3xl border border-brand-subtle p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl p-0.5 bg-brand-accent-grad shrink-0 shadow-sm">
+            <div class="w-full h-full rounded-[14px] overflow-hidden bg-black/10">
+              <img
+                src="image_d03c01.jpg"
+                alt="Direction Beauty Family Hair"
+                onerror="this.src='https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=85'"
+                class="w-full h-full founder-portrait-crop"
+              />
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-accent-light text-brand-accent text-[10px] font-bold uppercase tracking-widest">
+                Beauty Family Hair &mdash; Espace Direction
+              </span>
+              <button
+                type="button"
+                onclick="toggleContractFormula()"
+                id="contract-mode-badge"
+                class="px-3 py-0.5 rounded-full bg-brand-primary-tint border border-brand-subtle text-[11px] font-semibold text-brand-primary hover:border-brand-accent transition-colors"
+                title="Basculer entre Gestion Déléguée (10%) et Gestion Autonome (Forfait fixe)"
+              >
+                Formule : Gestion Déléguée (Commission 10 % par prestation)
+              </button>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl text-brand-primary mt-1.5 tracking-wide">
+              Agenda, Demandes Sur Mesure &amp; Réponses Vocales
+            </h1>
+            <p class="text-xs text-brand-primary/70 mt-0.5">
+              Consultez les modèles envoyés par vos clientes et confirmez chaque rendez-vous par note vocale WhatsApp en wolof ou français.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openWalkinModal()"
+            class="px-4 py-2.5 rounded-xl bg-brand-accent-grad hover:opacity-95 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Ajouter un RDV (Client sur place / Appel)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicateurs KPI en temps réel -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-brand-subtle p-4 shadow-xs">
+          <div class="text-xs font-semibold text-brand-primary/65">Rendez-vous du jour</div>
+          <div id="kpi-total-count" class="text-2xl font-bold text-brand-primary mt-1">0</div>
+          <div class="text-[11px] text-brand-primary/55 mt-1">Planning global actif</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-brand-accent/45 p-4 shadow-xs">
+          <div class="text-xs font-semibold text-brand-accent">Demandes sur mesure à valider</div>
+          <div id="kpi-pending-count" class="text-2xl font-bold text-brand-accent mt-1">0</div>
+          <div class="text-[11px] text-brand-primary/60 mt-1">Photos &amp; vocaux à chiffrer</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-brand-subtle p-4 shadow-xs">
+          <div class="text-xs font-semibold text-brand-primary/65">Chiffre d'affaires prévisionnel</div>
+          <div id="kpi-revenue-total" class="text-2xl font-bold text-brand-primary mt-1">0 FCFA</div>
+          <div class="text-[11px] text-brand-primary/55 mt-1">Prestations confirmées</div>
+        </div>
+
+        <div class="bg-brand-card-grad text-white rounded-2xl p-4 shadow-sm">
+          <div id="kpi-commission-label" class="text-xs font-semibold text-white/80">Gestion Déléguée (10 %)</div>
+          <div id="kpi-commission-value" class="text-2xl font-bold text-brand-accent-soft mt-1">0 FCFA</div>
+          <div id="kpi-commission-sub" class="text-[11px] text-white/75 mt-1">Calcul automatique par prestation</div>
+        </div>
+      </div>
+
+      <!-- Onglets principaux Direction : Planning, Catalogue, Réglages du salon -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-subtle pb-3">
+        <div class="inline-flex flex-wrap bg-white p-1 rounded-xl border border-brand-subtle gap-1">
+          <button
+            id="mgr-tab-bookings"
+            onclick="switchManagerTab('bookings')"
+            class="px-4 py-2 rounded-lg text-xs font-bold bg-brand-primary text-white transition-colors"
+          >
+            Planning &amp; Demandes Clientes
+          </button>
+          <button
+            id="mgr-tab-catalog"
+            onclick="switchManagerTab('catalog')"
+            class="px-4 py-2 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Catalogue des Prestations
+          </button>
+          <button
+            id="mgr-tab-settings"
+            onclick="switchManagerTab('settings')"
+            class="px-4 py-2 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Réglages du salon
+          </button>
+        </div>
+
+        <!-- Filtres rapides (visibles uniquement sur l'onglet Planning) -->
+        <div id="mgr-booking-filters" class="inline-flex flex-wrap bg-white p-1 rounded-xl border border-brand-subtle gap-1">
+          <button
+            id="filter-btn-ALL"
+            onclick="setManagerFilter('ALL')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-accent text-white transition-colors"
+          >
+            Tous
+          </button>
+          <button
+            id="filter-btn-PENDING"
+            onclick="setManagerFilter('PENDING')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            À valider (Sur mesure)
+          </button>
+          <button
+            id="filter-btn-CONFIRMED"
+            onclick="setManagerFilter('CONFIRMED')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Confirmés
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 1 : GRILLE DES RENDEZ-VOUS -->
+      <div id="mgr-panel-bookings">
+        <div id="manager-bookings-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 2 : GESTION DU CATALOGUE AVEC PHOTOS -->
+      <div id="mgr-panel-catalog" class="hidden space-y-5 fade-in">
+        <div class="bg-white rounded-2xl border border-brand-subtle p-5 shadow-xs">
+          <h3 class="font-display text-xl text-brand-primary mb-3">Ajouter une prestation au catalogue</h3>
+          <form onsubmit="addNewCatalogService(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-brand-primary mb-1">Catégorie</label>
+              <select id="cat-new-category" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary bg-white">
+                <option value="Tresses">Tresses</option>
+                <option value="Perruques">Perruques</option>
+                <option value="Soins">Soins</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-primary mb-1">Nom de la coiffure</label>
+              <input type="text" id="cat-new-name" required placeholder="Ex : Fulani Braids" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-primary mb-1">Durée estimée</label>
+              <input type="text" id="cat-new-duration" required placeholder="Ex : 2h00" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-primary mb-1">Tarif (FCFA)</label>
+              <input type="number" id="cat-new-price" required placeholder="Ex : 18000" class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-brand-primary mb-1">URL Photo (facultatif)</label>
+              <input type="url" id="cat-new-image" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-xs text-brand-primary" />
+            </div>
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-dark text-white text-xs font-bold transition-colors">
+              Ajouter au salon
+            </button>
+          </form>
+        </div>
+
+        <div id="manager-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Injecté par JS -->
+        </div>
+      </div>
+
+      <!-- CONTENU ONGLET 3 : RÉGLAGES DU SALON (COULEURS & HORAIRES SYNCHRONISÉS) -->
+      <div id="mgr-panel-settings" class="hidden space-y-5 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Personnalisation des 2 couleurs -->
+          <div class="bg-white rounded-2xl border border-brand-subtle p-5 sm:p-6 shadow-xs space-y-4">
+            <div>
+              <h3 class="font-display text-xl text-brand-primary">Charte Bicolore du Salon</h3>
+              <p class="text-xs text-brand-primary/70 mt-0.5">Changez les deux couleurs : l'application cliente s'adapte instantanément.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-brand-primary-tint border border-brand-subtle space-y-2">
+                <label for="setting-primary-color" class="block text-xs font-bold text-brand-primary">
+                  Couleur Principale (En-tête &amp; Titres)
+                </label>
+                <div class="flex items-center gap-3">
+                  <input
+                    type="color"
+                    id="setting-primary-color"
+                    value="#4B1E5C"
+                    onchange="applySalonSettings()"
+                    class="w-11 h-10 rounded-lg cursor-pointer border-0 bg-transparent"
+                  />
+                  <span id="setting-primary-hex" class="font-mono text-xs font-bold text-brand-primary uppercase">#4B1E5C</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-brand-accent-light border border-brand-accent-subtle space-y-2">
+                <label for="setting-accent-color" class="block text-xs font-bold text-brand-accent">
+                  Couleur d'Accent (Boutons &amp; Pilules)
+                </label>
+                <div class="flex items-center gap-3">
+                  <input
+                    type="color"
+                    id="setting-accent-color"
+                    value="#D92B7A"
+                    onchange="applySalonSettings()"
+                    class="w-11 h-10 rounded-lg cursor-pointer border-0 bg-transparent"
+                  />
+                  <span id="setting-accent-hex" class="font-mono text-xs font-bold text-brand-accent uppercase">#D92B7A</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <span class="block text-[11px] font-bold text-brand-primary/70 mb-2">Palettes prêtes à l'emploi :</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyColorPreset('#4B1E5C', '#D92B7A')" class="px-3 py-1.5 rounded-full text-xs font-bold border border-brand-subtle bg-white hover:bg-brand-primary-tint flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full" style="background:#4B1E5C"></span>
+                  <span class="w-3 h-3 rounded-full -ml-1.5" style="background:#D92B7A"></span>
+                  <span>Prune &amp; Framboise</span>
+                </button>
+                <button type="button" onclick="applyColorPreset('#2E1A36', '#C85A7C')" class="px-3 py-1.5 rounded-full text-xs font-bold border border-brand-subtle bg-white hover:bg-brand-primary-tint flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full" style="background:#2E1A36"></span>
+                  <span class="w-3 h-3 rounded-full -ml-1.5" style="background:#C85A7C"></span>
+                  <span>Aubergine &amp; Rose Poudré</span>
+                </button>
+                <button type="button" onclick="applyColorPreset('#3B1347', '#E11D48')" class="px-3 py-1.5 rounded-full text-xs font-bold border border-brand-subtle bg-white hover:bg-brand-primary-tint flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full" style="background:#3B1347"></span>
+                  <span class="w-3 h-3 rounded-full -ml-1.5" style="background:#E11D48"></span>
+                  <span>Violet Royal &amp; Carmin</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Configuration des Horaires -->
+          <div class="bg-white rounded-2xl border border-brand-subtle p-5 sm:p-6 shadow-xs space-y-4">
+            <div>
+              <h3 class="font-display text-xl text-brand-primary">Horaires d'Ouverture du Salon</h3>
+              <p class="text-xs text-brand-primary/70 mt-0.5">Les créneaux proposés aux clientes sur le smartphone suivent ces horaires.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="setting-open-time" class="block text-xs font-bold text-brand-primary mb-1.5">
+                  Heure d'ouverture
+                </label>
+                <select
+                  id="setting-open-time"
+                  onchange="applySalonSettings()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary bg-white"
+                >
+                  <option value="08:00">08:00</option>
+                  <option value="09:00">09:00</option>
+                  <option value="09:30" selected>09:30</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="setting-close-time" class="block text-xs font-bold text-brand-primary mb-1.5">
+                  Heure de fermeture
+                </label>
+                <select
+                  id="setting-close-time"
+                  onchange="applySalonSettings()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary bg-white"
+                >
+                  <option value="17:30">17:30</option>
+                  <option value="18:30">18:30</option>
+                  <option value="19:00" selected>19:00</option>
+                  <option value="20:00">20:00</option>
+                  <option value="21:00">21:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brand-primary-tint border border-brand-subtle flex items-center justify-between gap-3">
+              <div class="text-xs">
+                <span class="font-bold text-brand-primary block">Vérifier sur le smartphone cliente</span>
+                <span class="text-brand-primary/70">Les nouvelles couleurs et horaires sont déjà actifs.</span>
+              </div>
+              <button
+                type="button"
+                onclick="switchAppMode('client')"
+                class="px-4 py-2 rounded-xl bg-brand-accent text-white text-xs font-bold shrink-0 shadow-xs hover:opacity-95"
+              >
+                Voir l'app cliente &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE DIRECTION : RÉPONSE VOCALE DIRECTE WOLOF & FRANÇAIS            -->
+  <!-- ===================================================================== -->
+  <div id="modal-manager-reply" class="fixed inset-0 bg-brand-primary-dark/75 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-brand-subtle rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3 border-b border-brand-subtle pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand-accent">Confirmation &amp; Vocal WhatsApp</span>
+          <h3 id="m-reply-client-title" class="font-display text-2xl text-brand-primary mt-0.5"></h3>
+          <p id="m-reply-client-sub" class="text-xs text-brand-primary/70"></p>
+        </div>
+        <button onclick="closeAllModals()" class="p-1.5 rounded-lg text-brand-primary/60 hover:text-brand-primary hover:bg-brand-primary-tint">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Médias envoyés par la cliente -->
+      <div id="m-reply-client-media" class="p-3.5 rounded-2xl bg-brand-surface border border-brand-subtle space-y-3">
+      </div>
+
+      <!-- Tarif & Horaire -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-brand-primary mb-1">Tarif confirmé (FCFA)</label>
+          <input
+            type="number"
+            id="m-reply-price"
+            placeholder="Ex : 20000"
+            class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary focus:outline-none focus:border-brand-accent"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-primary mb-1">Heure retenue</label>
+          <select
+            id="m-reply-time"
+            class="w-full px-3 py-2 rounded-xl border border-brand-subtle text-sm font-bold text-brand-primary bg-white focus:outline-none focus:border-brand-accent"
+          >
+            <!-- Rempli dynamiquement selon les horaires du salon -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Enregistreur de réponse vocale bilingue (sans limite de durée) -->
+      <div class="p-4 rounded-2xl bg-brand-primary-tint border border-brand-subtle space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-brand-primary">Réponse vocale directe (Wolof &amp; Français)</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-brand-accent text-[10px] font-bold border border-brand-accent-subtle">
+            Durée illimitée
+          </span>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-white border border-brand-subtle text-[11px] text-brand-primary/85 space-y-1">
+          <div><strong class="text-brand-primary">Suggestion Wolof :</strong> <em id="m-prompt-wo">« Sa rendez-vous bi ci Beauty Family Hair jàpp na... »</em></div>
+          <div><strong class="text-brand-accent">Suggestion Français :</strong> <em id="m-prompt-fr">« Votre réservation chez Beauty Family Hair est confirmée pour... »</em></div>
+        </div>
+
+        <div id="m-rec-idle" class="flex items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onclick="startUnlimitedRecorder('managerReply')"
+            class="flex-1 py-3 px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg class="w-4 h-4 text-brand-accent-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+            </svg>
+            <span>Enregistrer la réponse vocale</span>
+          </button>
+        </div>
+
+        <div id="m-rec-active" class="hidden p-3 rounded-xl bg-white border-2 border-brand-accent flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-brand-accent animate-ping"></span>
+            <span id="m-rec-timer" class="font-mono text-sm font-bold text-brand-primary">00:00</span>
+            <span class="text-xs text-brand-primary/75">Parlez en Wolof et/ou Français...</span>
+          </div>
+          <button
+            type="button"
+            onclick="stopUnlimitedRecorder('managerReply')"
+            class="px-3.5 py-1.5 rounded-lg bg-brand-accent text-white text-xs font-bold"
+          >
+            Arrêter
+          </button>
+        </div>
+
+        <div id="m-rec-done" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-brand-primary">Réponse vocale enregistrée</span>
+            <button type="button" onclick="deleteUnlimitedRecorder('managerReply')" class="text-brand-accent font-bold hover:underline">
+              Refaire le vocal
+            </button>
+          </div>
+          <audio id="m-rec-audio-player" controls class="w-full h-9"></audio>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="confirmBookingWithVoiceReply()"
+        class="w-full py-3.5 px-4 rounded-2xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Valider et envoyer la réponse vocale sur WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE DIRECTION : AJOUT MANUEL (CLIENT SUR PLACE / APPEL)            -->
+  <!-- ===================================================================== -->
+  <div id="modal-walkin" class="fixed inset-0 bg-brand-primary-dark/75 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-white border border-brand-subtle rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-brand-subtle pb-3">
+        <h3 class="font-display text-2xl text-brand-primary">Nouveau RDV Manuel</h3>
+        <button onclick="closeAllModals()" class="p-1 text-brand-primary/60 hover:text-brand-primary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitWalkinBooking(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-brand-primary mb-1">Nom de la cliente</label>
+          <input type="text" id="w-name" required placeholder="Ex : Marième Sarr" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-primary mb-1">Numéro WhatsApp (+221)</label>
+          <input type="tel" id="w-phone" required placeholder="77 450 12 34" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-brand-primary mb-1">Prestation</label>
+          <select id="w-service" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-primary mb-1">Jour</label>
+            <select id="w-date" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-primary mb-1">Heure</label>
+            <select id="w-time" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary bg-white"></select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-primary hover:bg-brand-primary-dark text-white text-xs font-bold transition-colors">
+          Enregistrer au planning
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX ZOOM PHOTO MODÈLE CLIENTE                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-lightbox" onclick="closeAllModals()" class="fixed inset-0 bg-brand-primary-dark/85 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl overflow-hidden max-w-md w-full border border-brand-subtle shadow-2xl fade-in">
+      <div class="px-4 py-3 bg-brand-primary text-white flex items-center justify-between">
+        <span id="lightbox-caption" class="text-xs font-bold">Modèle envoyé par la cliente</span>
+        <button onclick="closeAllModals()" class="text-xs font-bold text-brand-accent-soft">Fermer</button>
+      </div>
+      <img id="lightbox-image" src="" alt="Modèle agrandi" class="w-full max-h-[70vh] object-cover" />
+    </div>
+  </div>
+
+  <!-- Notification Toast discrète -->
+  <div id="app-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-primary-dark text-white border border-brand-accent/60 text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity z-50">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHÈSE AUDIO WAV EN MÉMOIRE (DÉMO VOCALE IMMÉDIATE SANS FICHIER EXTERNE)
+    // =========================================================================
+    function createSynthesizedWavUrl(durationSec = 3, baseFreq = 392) {
+      const sampleRate = 16000;
+      const numSamples = Math.max(16000, Math.floor(sampleRate * durationSec));
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      const notes = [baseFreq, baseFreq * 1.12, baseFreq * 1.25, baseFreq * 1.12, baseFreq * 1.5];
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const segment = Math.floor(t * 3.1) % notes.length;
+        const freq = notes[segment];
+        const syllableEnv = Math.pow(Math.sin((t * 3.1 * Math.PI) % Math.PI), 1.35);
+        const fadeOut = Math.min(1, (durationSec - t) * 4);
+        const sample = Math.sin(2 * Math.PI * freq * t) * 0.2 * syllableEnv * fadeOut;
+        view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      return URL.createObjectURL(blob);
+    }
+
+    // =========================================================================
+    // 2. CATALOGUE PRESTATIONS PAR CATÉGORIE (TOUTES, TRESSES, PERRUQUES, SOINS)
+    // =========================================================================
+    const SALON_WHATSAPP = "221770000000";
+    const CATEGORIES = ["Toutes", "Tresses", "Perruques", "Soins"];
+
+    const SAMPLE_INSPIRATION_PHOTO = "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=85";
+
+    const SERVICES = [
+      {
+        id: "srv-lace-hd",
+        category: "Perruques",
+        name: "Pose Lace Wig & Frontal HD",
+        duration: "1h30",
+        price: 15000,
+        subtitle: "Application fondue invisible, wavy brushing & finition soyeuse",
+        imageUrl: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=400&q=85",
+        fallbackUrl: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=400&q=85"
+      },
+      {
+        id: "srv-knotless-boho",
+        category: "Tresses",
+        name: "Tresses Knotless Bohème",
+        duration: "2h30",
+        price: 20000,
+        subtitle: "Tressage léger sans tension à la racine, longueur mi-dos",
+        imageUrl: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=400&q=85",
+        fallbackUrl: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=400&q=85"
+      },
+      {
+        id: "srv-soin-brushing",
+        category: "Soins",
+        name: "Soin Profond & Brushing Soyeux",
+        duration: "1h00",
+        price: 12000,
+        subtitle: "Bain vapeur nourrissant, masque kératine & mise en pli",
+        imageUrl: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=400&q=85",
+        fallbackUrl: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=400&q=85"
+      },
+      {
+        id: "srv-nattes-art",
+        category: "Tresses",
+        name: "Nattes Collées Artistiques",
+        duration: "1h30",
+        price: 10000,
+        subtitle: "Tracés géométriques nets sur cheveux naturels ou avec rajouts",
+        imageUrl: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=400&q=85",
+        fallbackUrl: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=400&q=85"
+      }
+    ];
+
+    // Calendrier dynamique sur 7 jours
+    function generateNext7Days() {
+      const daysFr = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+      const monthsFr = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+      const list = [];
+      const base = new Date();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = d.toISOString().split("T")[0];
+        const dayName = i === 0 ? "Aujourd'hui" : (i === 1 ? "Demain" : daysFr[d.getDay()]);
+        const shortDate = `${d.getDate()} ${monthsFr[d.getMonth()]}`;
+        list.push({
+          id: iso,
+          topLabel: dayName,
+          bottomLabel: shortDate,
+          fullLabel: `${dayName} ${shortDate}`
+        });
+      }
+      return list;
+    }
+
+    const DATES_LIST = generateNext7Days();
+
+    const MASTER_SLOTS = [
+      { time: "08:30", period: "Matin" },
+      { time: "09:30", period: "Matin" },
+      { time: "11:00", period: "Matin" },
+      { time: "12:30", period: "Après-midi" },
+      { time: "14:00", period: "Après-midi" },
+      { time: "15:30", period: "Après-midi" },
+      { time: "17:00", period: "Après-midi" },
+      { time: "18:30", period: "Fin de journée" },
+      { time: "19:30", period: "Fin de journée" }
+    ];
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getDynamicTimeGroups() {
+      const openMin = timeToMinutes(appState.salonSettings.openTime);
+      const closeMin = timeToMinutes(appState.salonSettings.closeTime);
+
+      const available = MASTER_SLOTS.filter(s => {
+        const m = timeToMinutes(s.time);
+        return m >= openMin && m <= closeMin - 30;
+      });
+
+      const periodMeta = [
+        {
+          title: "Matin",
+          icon: `<svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>`
+        },
+        {
+          title: "Après-midi",
+          icon: `<svg class="w-4 h-4 text-brand-primary" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>`
+        },
+        {
+          title: "Fin de journée",
+          icon: `<svg class="w-4 h-4 text-brand-primary-dark" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>`
+        }
+      ];
+
+      return periodMeta
+        .map(p => ({
+          title: p.title,
+          icon: p.icon,
+          slots: available.filter(s => s.period === p.title).map(s => s.time)
+        }))
+        .filter(p => p.slots.length > 0);
+    }
+
+    // =========================================================================
+    // 3. ÉTAT APPLICATIF SYNCHRONISÉ
+    // =========================================================================
+    let appState = {
+      mode: "client",
+      clientStep: 1,
+      selectedCategory: "Toutes",
+      guideLang: "WO",
+      guidePlaying: false,
+      isCustomModel: false,
+      selectedServiceId: null,
+      customImageUrl: null,
+      clientCustomAudio: null,
+      clientNameAudio: null,
+      selectedDateId: DATES_LIST[0].id,
+      selectedTime: null,
+      managerTab: "bookings",
+      managerFilter: "ALL",
+      isDelegatedCommission: true,
+      activeModalBookingId: null,
+      managerReplyAudio: null,
+      salonSettings: {
+        primaryColor: "#4B1E5C",
+        accentColor: "#D92B7A",
+        openTime: "09:30",
+        closeTime: "19:00"
+      },
+      bookings: [
+        {
+          id: "BF-301",
+          clientName: "Fatou Binetou Ndiaye",
+          clientPhone: "77 645 19 82",
+          dateId: DATES_LIST[0].id,
+          dateLabel: DATES_LIST[0].fullLabel,
+          time: "11:00",
+          isCustom: true,
+          serviceName: "Modèle sur mesure (Photo + Vocal)",
+          price: null,
+          status: "PENDING",
+          customImageUrl: SAMPLE_INSPIRATION_PHOTO,
+          clientAudioUrl: createSynthesizedWavUrl(4, 392),
+          clientAudioDuration: 16,
+          clientTranscript: "Note vocale cliente (00:16) : « Salam Beauty Family Hair, je veux exactement ce modèle de tresses bohème jusqu'au milieu du dos pour aujourd'hui à 11h. J'apporte mes mèches. »",
+          managerReplyAudioUrl: null
+        },
+        {
+          id: "BF-302",
+          clientName: "Aïssatou Diop",
+          clientPhone: "78 312 44 10",
+          dateId: DATES_LIST[0].id,
+          dateLabel: DATES_LIST[0].fullLabel,
+          time: "09:30",
+          isCustom: false,
+          serviceName: "Pose Lace Wig & Frontal HD",
+          price: 15000,
+          status: "CONFIRMED",
+          customImageUrl: null,
+          clientAudioUrl: null,
+          managerReplyAudioUrl: null
+        },
+        {
+          id: "BF-303",
+          clientName: "Ndèye Khady Fall",
+          clientPhone: "76 890 23 51",
+          dateId: DATES_LIST[0].id,
+          dateLabel: DATES_LIST[0].fullLabel,
+          time: "15:30",
+          isCustom: false,
+          serviceName: "Tresses Knotless Bohème",
+          price: 20000,
+          status: "CONFIRMED",
+          customImageUrl: null,
+          clientAudioUrl: null,
+          managerReplyAudioUrl: null
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 4. GUIDE VOCAL DYNAMIQUE PAR ÉTAPE (BOUTON HAUT-PARLEUR EN HAUT)
+    // =========================================================================
+    const GUIDE_SCRIPTS = {
+      WO: {
+        1: "Dalal ak jàmm ci Beauty Family Hair. Tànnal catégorie bi ci kaw walla nga bësal ci nataal bi nga bëgg.",
+        custom: "Yónneel nataal bu coiffure bi, te nga bësal ci micro bi ngir wax li nga soxla. Amul limite waxtu.",
+        2: "Tànnal bés bi ci kaw, te nga bësal ci waxtu wi la neex ci matin walla ci ngoon.",
+        3: "Bindal sa nimero WhatsApp, te nga mën a wax sa tur ci micro bi ngir dëggal sa rendez-vous.",
+        4: "Sa rendez-vous jàpp na. Bësal ci bouton rose bi ngir yónnee ko ci WhatsApp."
+      },
+      FR: {
+        1: "Bienvenue chez Beauty Family Hair. Filtrez par catégorie ou touchez la photo de la coiffure souhaitée.",
+        custom: "Importez la photo de votre modèle puis appuyez sur le micro pour expliquer votre demande sans limite de durée.",
+        2: "Sélectionnez le jour souhaité puis touchez votre créneau du matin ou de l'après-midi.",
+        3: "Indiquez votre numéro WhatsApp et enregistrez votre prénom au micro si vous ne souhaitez pas écrire.",
+        4: "Votre réservation est enregistrée. Vous pouvez l'envoyer directement sur WhatsApp."
+      }
+    };
+
+    let guideTimer = null;
+
+    function setGuideLanguage(lang) {
+      appState.guideLang = lang;
+      const btnWo = document.getElementById("lang-btn-wo");
+      const btnFr = document.getElementById("lang-btn-fr");
+      if (lang === "WO") {
+        btnWo.className = "px-2 py-1 rounded-lg text-[10px] font-bold bg-brand-accent text-white transition-colors";
+        btnFr.className = "px-2 py-1 rounded-lg text-[10px] font-bold text-white/75 hover:text-white transition-colors";
+      } else {
+        btnFr.className = "px-2 py-1 rounded-lg text-[10px] font-bold bg-brand-accent text-white transition-colors";
+        btnWo.className = "px-2 py-1 rounded-lg text-[10px] font-bold text-white/75 hover:text-white transition-colors";
+      }
+      if (appState.guidePlaying) {
+        stopStepSpeaker();
+        toggleStepSpeaker();
+      }
+    }
+
+    function stopStepSpeaker() {
+      appState.guidePlaying = false;
+      clearTimeout(guideTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("guide-icon-speaker").classList.remove("hidden");
+      document.getElementById("guide-icon-wave").classList.add("hidden");
+      document.getElementById("guide-icon-wave").classList.remove("flex");
+      document.getElementById("guide-heading").textContent = "Consigne vocale de l'étape";
+      document.getElementById("guide-subtext").textContent = "Touchez le haut-parleur en haut de l'écran";
+    }
+
+    function toggleStepSpeaker() {
+      if (appState.guidePlaying) {
+        stopStepSpeaker();
+        return;
+      }
+
+      appState.guidePlaying = true;
+      const stepKey = appState.clientStep;
+      const transcript = GUIDE_SCRIPTS[appState.guideLang][stepKey] || GUIDE_SCRIPTS[appState.guideLang][1];
+
+      document.getElementById("guide-icon-speaker").classList.add("hidden");
+      document.getElementById("guide-icon-wave").classList.remove("hidden");
+      document.getElementById("guide-icon-wave").classList.add("flex");
+      document.getElementById("guide-heading").textContent = appState.guideLang === "WO" ? "Lecture consigne (Wolof)..." : "Lecture consigne (Français)...";
+      document.getElementById("guide-subtext").textContent = transcript;
+
+      const audio = new Audio(createSynthesizedWavUrl(2.4, 440));
+      audio.volume = 0.25;
+      audio.play().catch(() => {});
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(transcript);
+        utter.lang = "fr-FR";
+        utter.rate = 0.94;
+        utter.onend = () => stopStepSpeaker();
+        utter.onerror = () => { guideTimer = setTimeout(stopStepSpeaker, 4800); };
+        window.speechSynthesis.speak(utter);
+      } else {
+        guideTimer = setTimeout(stopStepSpeaker, 4800);
+      }
+    }
+
+    // =========================================================================
+    // 5. SYNCHRONISATION DES RÉGLAGES DU SALON (2 COULEURS & HORAIRES)
+    // =========================================================================
+    function shiftHexLuminance(hex, factor) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 0xff) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 0xff) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((num & 0xff) * factor)));
+      return `#${[r, g, b].map(x => x.toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 0xff;
+      const g = (num >> 8) & 0xff;
+      const b = num & 0xff;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyColorPreset(primaryHex, accentHex) {
+      document.getElementById("setting-primary-color").value = primaryHex;
+      document.getElementById("setting-accent-color").value = accentHex;
+      applySalonSettings();
+    }
+
+    function applySalonSettings() {
+      const primary = document.getElementById("setting-primary-color").value;
+      const accent = document.getElementById("setting-accent-color").value;
+      const openTime = document.getElementById("setting-open-time").value;
+      const closeTime = document.getElementById("setting-close-time").value;
+
+      appState.salonSettings = {
+        primaryColor: primary,
+        accentColor: accent,
+        openTime,
+        closeTime
+      };
+
+      const root = document.documentElement;
+      root.style.setProperty("--primary", primary);
+      root.style.setProperty("--primary-dark", shiftHexLuminance(primary, 0.65));
+      root.style.setProperty("--primary-light", shiftHexLuminance(primary, 1.32));
+      root.style.setProperty("--primary-tint", hexToRgba(primary, 0.06));
+      root.style.setProperty("--primary-border", hexToRgba(primary, 0.22));
+
+      root.style.setProperty("--accent", accent);
+      root.style.setProperty("--accent-soft", shiftHexLuminance(accent, 1.18));
+      root.style.setProperty("--accent-light", hexToRgba(accent, 0.1));
+      root.style.setProperty("--accent-border", hexToRgba(accent, 0.28));
+
+      document.getElementById("setting-primary-hex").textContent = primary.toUpperCase();
+      document.getElementById("setting-accent-hex").textContent = accent.toUpperCase();
+      document.getElementById("header-hours-badge").textContent = `Dakar • ${openTime} – ${closeTime}`;
+
+      if (appState.clientStep === 2) {
+        renderStep2DateAndTime();
+      }
+      showToast("Réglages du salon synchronisés avec l'application cliente");
+    }
+
+    // =========================================================================
+    // 6. ENREGISTREUR VOCAL ILLIMITÉ (MEDIARECORDER + FALLBACK FLUIDE)
+    // =========================================================================
+    let activeRecorder = {
+      target: null,
+      mediaRecorder: null,
+      chunks: [],
+      stream: null,
+      seconds: 0,
+      intervalId: null
+    };
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    async function startUnlimitedRecorder(target) {
+      if (activeRecorder.intervalId) {
+        stopUnlimitedRecorder(activeRecorder.target);
+      }
+
+      activeRecorder.target = target;
+      activeRecorder.seconds = 0;
+      activeRecorder.chunks = [];
+      activeRecorder.mediaRecorder = null;
+
+      updateRecorderUI(target, "active", 0);
+
+      activeRecorder.intervalId = setInterval(() => {
+        activeRecorder.seconds++;
+        updateRecorderTimerText(target, activeRecorder.seconds);
+      }, 1000);
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          activeRecorder.stream = stream;
+          const mr = new MediaRecorder(stream);
+          activeRecorder.mediaRecorder = mr;
+          mr.ondataavailable = e => {
+            if (e.data && e.data.size > 0) activeRecorder.chunks.push(e.data);
+          };
+          mr.start();
+        }
+      } catch (err) {
+        activeRecorder.mediaRecorder = null;
+      }
+    }
+
+    function stopUnlimitedRecorder(target) {
+      clearInterval(activeRecorder.intervalId);
+      activeRecorder.intervalId = null;
+      const recordedDuration = Math.max(2, activeRecorder.seconds);
+
+      const finalizeAudio = (audioUrl) => {
+        const audioData = { url: audioUrl, durationSec: recordedDuration };
+        if (target === "clientCustom") appState.clientCustomAudio = audioData;
+        if (target === "clientName") {
+          appState.clientNameAudio = audioData;
+          const nameInput = document.getElementById("c-name-input");
+          if (!nameInput.value.trim()) nameInput.value = "Cliente (Prénom vocal)";
+        }
+        if (target === "managerReply") appState.managerReplyAudio = audioData;
+
+        updateRecorderUI(target, "done", recordedDuration, audioUrl);
+        showToast(`Note vocale enregistrée (${formatTimer(recordedDuration)})`);
+      };
+
+      if (activeRecorder.mediaRecorder && activeRecorder.mediaRecorder.state !== "inactive") {
+        activeRecorder.mediaRecorder.onstop = () => {
+          if (activeRecorder.stream) {
+            activeRecorder.stream.getTracks().forEach(t => t.stop());
+          }
+          if (activeRecorder.chunks.length > 0) {
+            const blob = new Blob(activeRecorder.chunks, { type: "audio/webm" });
+            finalizeAudio(URL.createObjectURL(blob));
+          } else {
+            finalizeAudio(createSynthesizedWavUrl(Math.min(6, recordedDuration), target === "managerReply" ? 330 : 415));
+          }
+        };
+        activeRecorder.mediaRecorder.stop();
+      } else {
+        finalizeAudio(createSynthesizedWavUrl(Math.min(6, recordedDuration), target === "managerReply" ? 330 : 415));
+      }
+    }
+
+    function deleteUnlimitedRecorder(target) {
+      if (target === "clientCustom") appState.clientCustomAudio = null;
+      if (target === "clientName") appState.clientNameAudio = null;
+      if (target === "managerReply") appState.managerReplyAudio = null;
+      updateRecorderUI(target, "idle", 0);
+    }
+
+    function updateRecorderTimerText(target, sec) {
+      const text = formatTimer(sec);
+      if (target === "clientCustom") document.getElementById("c-rec-timer").textContent = text;
+      if (target === "clientName") document.getElementById("name-rec-timer").textContent = text;
+      if (target === "managerReply") document.getElementById("m-rec-timer").textContent = text;
+    }
+
+    function updateRecorderUI(target, state, sec, audioUrl = "") {
+      const prefixMap = {
+        clientCustom: { idle: "c-rec-idle", active: "c-rec-active", done: "c-rec-done", player: "c-rec-audio-player" },
+        clientName: { idle: "name-rec-idle", active: "name-rec-active", done: "name-rec-done", player: "name-rec-audio-player" },
+        managerReply: { idle: "m-rec-idle", active: "m-rec-active", done: "m-rec-done", player: "m-rec-audio-player" }
+      };
+      const ids = prefixMap[target];
+      if (!ids) return;
+
+      document.getElementById(ids.idle).classList.add("hidden");
+      document.getElementById(ids.active).classList.add("hidden");
+      document.getElementById(ids.active).classList.remove("flex");
+      document.getElementById(ids.done).classList.add("hidden");
+
+      if (state === "idle") {
+        document.getElementById(ids.idle).classList.remove("hidden");
+      } else if (state === "active") {
+        updateRecorderTimerText(target, sec);
+        document.getElementById(ids.active).classList.remove("hidden");
+        document.getElementById(ids.active).classList.add("flex");
+      } else if (state === "done") {
+        document.getElementById(ids.done).classList.remove("hidden");
+        const player = document.getElementById(ids.player);
+        player.src = audioUrl;
+        if (target === "clientCustom") {
+          document.getElementById("c-rec-done-label").textContent = `Note vocale prête (${formatTimer(sec)})`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. PARCOURS CLIENTE (FILTRES PILULES, CATALOGUE HD, CRÉNEAUX DYNAMIQUES)
+    // =========================================================================
+    function formatPrice(val) {
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("client-category-pills");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = appState.selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategoryFilter('${cat}')"
+            class="px-4 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 border ${
+              active
+                ? "bg-brand-primary text-white border-brand-primary shadow-xs"
+                : "bg-white text-brand-primary border-brand-subtle hover:border-brand-accent"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategoryFilter(cat) {
+      appState.selectedCategory = cat;
+      renderCategoryPills();
+      renderClientServices();
+    }
+
+    function renderClientServices() {
+      const container = document.getElementById("client-services-container");
+      const filtered = appState.selectedCategory === "Toutes"
+        ? SERVICES
+        : SERVICES.filter(s => s.category === appState.selectedCategory);
+
+      container.innerHTML = filtered.map(srv => `
+        <div
+          onclick="selectStandardService('${srv.id}')"
+          class="p-2.5 rounded-2xl bg-white border border-brand-subtle hover:border-brand-accent transition-all cursor-pointer flex items-center gap-3 shadow-xs group"
+        >
+          <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-brand-subtle bg-brand-primary-tint">
+            <img
+              src="${srv.imageUrl}"
+              alt="${srv.name}"
+              onerror="this.src='${srv.fallbackUrl}'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-accent">${srv.category} &bull; ${srv.duration}</span>
+              <span class="text-xs font-extrabold text-brand-primary">${formatPrice(srv.price)}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-primary leading-snug mt-0.5">${srv.name}</h4>
+            <p class="text-[11px] text-brand-primary/65 line-clamp-1 mt-0.5">${srv.subtitle}</p>
+            <div class="mt-2 flex justify-end">
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-primary-tint group-hover:bg-brand-accent group-hover:text-white text-brand-primary text-[10px] font-bold transition-colors">
+                Choisir cette coiffure
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setClientStep(step) {
+      if (step === 2 && !appState.selectedServiceId && !appState.isCustomModel) return;
+      if (step === 3 && !appState.selectedTime) return;
+
+      stopStepSpeaker();
+      appState.clientStep = step;
+
+      ["client-view-1", "client-view-custom", "client-view-2", "client-view-3", "client-view-4"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      if (step === "custom") {
+        document.getElementById("client-view-custom").classList.remove("hidden");
+      } else {
+        document.getElementById(`client-view-${step}`).classList.remove("hidden");
+      }
+
+      const stepper = document.getElementById("phone-stepper");
+      const activeIdx = step === "custom" ? 1 : step;
+      if (step === 4) {
+        stepper.classList.add("hidden");
+      } else {
+        stepper.classList.remove("hidden");
+        for (let i = 1; i <= 3; i++) {
+          const btn = document.getElementById(`p-step-${i}`);
+          const dot = btn.querySelector("span:first-child");
+          if (i === activeIdx) {
+            btn.className = "flex items-center gap-1.5 font-bold text-brand-primary";
+            dot.className = "w-5 h-5 rounded-full bg-brand-accent text-white flex items-center justify-center text-[10px]";
+          } else if (i < activeIdx) {
+            btn.className = "flex items-center gap-1.5 font-bold text-brand-accent";
+            dot.className = "w-5 h-5 rounded-full bg-brand-primary text-white flex items-center justify-center text-[10px]";
+          } else {
+            btn.className = "flex items-center gap-1.5 font-semibold opacity-50 text-brand-primary";
+            dot.className = "w-5 h-5 rounded-full bg-white border border-brand-subtle text-brand-primary flex items-center justify-center text-[10px]";
+          }
+        }
+      }
+
+      if (step === 2) renderStep2DateAndTime();
+      if (step === 3) renderStep3Summary();
+      document.getElementById("phone-body").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectStandardService(serviceId) {
+      appState.isCustomModel = false;
+      appState.selectedServiceId = serviceId;
+      appState.selectedTime = null;
+      setClientStep(2);
+    }
+
+    function openCustomModelSection() {
+      appState.isCustomModel = true;
+      appState.selectedServiceId = null;
+      appState.selectedTime = null;
+      setClientStep("custom");
+    }
+
+    function onCustomImageSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        appState.customImageUrl = e.target.result;
+        showCustomImagePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useSampleHairstylePhoto() {
+      appState.customImageUrl = SAMPLE_INSPIRATION_PHOTO;
+      showCustomImagePreview();
+      showToast("Photo d'inspiration chargée");
+    }
+
+    function showCustomImagePreview() {
+      if (!appState.customImageUrl) return;
+      document.getElementById("custom-img-empty").classList.add("hidden");
+      document.getElementById("custom-img-filled").classList.remove("hidden");
+      document.getElementById("custom-img-preview").src = appState.customImageUrl;
+    }
+
+    function proceedFromCustomModel() {
+      if (!appState.customImageUrl && !appState.clientCustomAudio) {
+        showToast("Ajoutez une photo ou une note vocale pour continuer.");
+        return;
+      }
+      setClientStep(2);
+    }
+
+    function backFromStep2() {
+      setClientStep(appState.isCustomModel ? "custom" : 1);
+    }
+
+    function renderStep2DateAndTime() {
+      const banner = document.getElementById("step2-service-summary");
+      if (appState.isCustomModel) {
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${appState.customImageUrl ? `<img src="${appState.customImageUrl}" class="w-11 h-11 rounded-xl object-cover border border-brand-subtle shrink-0" />` : ""}
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-brand-primary truncate">Modèle sur mesure</div>
+              <div class="text-[11px] text-brand-primary/70">
+                ${appState.customImageUrl ? "Photo jointe" : "Sans photo"} &bull; ${appState.clientCustomAudio ? `Vocal (${formatTimer(appState.clientCustomAudio.durationSec)})` : "Sans vocal"}
+              </div>
+            </div>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-brand-accent-light text-brand-accent text-[10px] font-bold shrink-0">Devis WhatsApp</span>
+        `;
+      } else {
+        const srv = SERVICES.find(s => s.id === appState.selectedServiceId);
+        banner.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${srv.imageUrl}" onerror="this.src='${srv.fallbackUrl}'" class="w-11 h-11 rounded-xl object-cover border border-brand-subtle shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-brand-primary truncate">${srv.name}</div>
+              <div class="text-[11px] text-brand-primary/65">Durée : ${srv.duration}</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-brand-accent shrink-0">${formatPrice(srv.price)}</span>
+        `;
+      }
+
+      document.getElementById("step2-open-range").textContent = `${appState.salonSettings.openTime} – ${appState.salonSettings.closeTime}`;
+
+      // Ruban horizontal sur 7 jours
+      const datesContainer = document.getElementById("client-dates-row");
+      datesContainer.innerHTML = DATES_LIST.map(d => {
+        const active = appState.selectedDateId === d.id;
+        return `
+          <button
+            type="button"
+            onclick="selectClientDate('${d.id}')"
+            class="px-3.5 py-2 rounded-xl border transition-all shrink-0 text-center min-w-[92px] ${
+              active
+                ? "bg-brand-primary text-white border-brand-primary shadow-xs"
+                : "bg-white text-brand-primary border-brand-subtle hover:border-brand-accent"
+            }"
+          >
+            <div class="text-[10px] font-semibold ${active ? "text-brand-accent-soft" : "opacity-65"}">${d.topLabel}</div>
+            <div class="text-xs font-bold mt-0.5">${d.bottomLabel}</div>
+          </button>
+        `;
+      }).join("");
+
+      // Créneaux horaires groupés visuellement selon les horaires configurés par le salon
+      const dynamicGroups = getDynamicTimeGroups();
+      const timesContainer = document.getElementById("client-times-groups");
+      timesContainer.innerHTML = dynamicGroups.map(group => {
+        const slotsHtml = group.slots.map(time => {
+          const isTaken = appState.bookings.some(b => b.dateId === appState.selectedDateId && b.time === time);
+          const isSelected = appState.selectedTime === time;
+
+          if (isTaken) {
+            return `
+              <button
+                disabled
+                class="py-2.5 rounded-xl bg-brand-primary-tint/70 border border-brand-subtle text-brand-primary/35 text-xs font-semibold line-through cursor-not-allowed"
+              >
+                ${time}
+              </button>
+            `;
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="selectClientTime('${time}')"
+              class="py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                isSelected
+                  ? "bg-brand-accent text-white border-brand-accent shadow-xs"
+                  : "bg-white text-brand-primary border-brand-subtle hover:border-brand-accent"
+              }"
+            >
+              ${time}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-3 rounded-2xl bg-white border border-brand-subtle space-y-2 shadow-xs">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-brand-primary">
+              ${group.icon}
+              <span>${group.title}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${slotsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectClientDate(dateId) {
+      appState.selectedDateId = dateId;
+      appState.selectedTime = null;
+      renderStep2DateAndTime();
+    }
+
+    function selectClientTime(time) {
+      appState.selectedTime = time;
+      setClientStep(3);
+    }
+
+    function renderStep3Summary() {
+      const dateObj = DATES_LIST.find(d => d.id === appState.selectedDateId);
+      document.getElementById("c-form-error").classList.add("hidden");
+
+      if (appState.isCustomModel) {
+        document.getElementById("step3-title").textContent = "Modèle sur mesure (Photo + Vocal)";
+        document.getElementById("step3-datetime").textContent = `${dateObj.fullLabel} à ${appState.selectedTime}`;
+        document.getElementById("step3-price").textContent = "Confirmé par vocal WhatsApp";
+      } else {
+        const srv = SERVICES.find(s => s.id === appState.selectedServiceId);
+        document.getElementById("step3-title").textContent = srv.name;
+        document.getElementById("step3-datetime").textContent = `${dateObj.fullLabel} à ${appState.selectedTime} (${srv.duration})`;
+        document.getElementById("step3-price").textContent = formatPrice(srv.price);
+      }
+    }
+
+    function submitClientBooking(event) {
+      event.preventDefault();
+      const phone = document.getElementById("c-phone-input").value.trim();
+      const rawName = document.getElementById("c-name-input").value.trim();
+      const errBox = document.getElementById("c-form-error");
+
+      if (phone.replace(/\s+/g, "").length < 7) {
+        errBox.textContent = "Veuillez saisir un numéro WhatsApp valide.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const clientName = rawName || (appState.clientNameAudio ? "Cliente (Prénom vocal)" : "Cliente Salon");
+      const dateObj = DATES_LIST.find(d => d.id === appState.selectedDateId);
+      const srv = appState.isCustomModel ? null : SERVICES.find(s => s.id === appState.selectedServiceId);
+      const refId = "BF-" + Math.floor(310 + Math.random() * 680);
+
+      const newBooking = {
+        id: refId,
+        clientName,
+        clientPhone: phone,
+        dateId: appState.selectedDateId,
+        dateLabel: dateObj.fullLabel,
+        time: appState.selectedTime,
+        isCustom: appState.isCustomModel,
+        serviceName: appState.isCustomModel ? "Modèle sur mesure (Photo + Vocal)" : srv.name,
+        price: appState.isCustomModel ? null : srv.price,
+        status: appState.isCustomModel ? "PENDING" : "CONFIRMED",
+        customImageUrl: appState.isCustomModel ? appState.customImageUrl : null,
+        clientAudioUrl: appState.isCustomModel
+          ? (appState.clientCustomAudio ? appState.clientCustomAudio.url : null)
+          : (appState.clientNameAudio ? appState.clientNameAudio.url : null),
+        clientAudioDuration: appState.clientCustomAudio ? appState.clientCustomAudio.durationSec : 0,
+        clientTranscript: appState.isCustomModel
+          ? `Note vocale cliente (${formatTimer(appState.clientCustomAudio ? appState.clientCustomAudio.durationSec : 4)}) envoyée depuis le mobile.`
+          : (appState.clientNameAudio ? "Prénom enregistré par note vocale." : ""),
+        managerReplyAudioUrl: null
+      };
+
+      appState.bookings.unshift(newBooking);
+      renderConfirmationView(newBooking);
+      updateManagerView();
+      setClientStep(4);
+    }
+
+    function renderConfirmationView(booking) {
+      document.getElementById("conf-ref-badge").textContent = `Réf. ${booking.id}`;
+      document.getElementById("conf-service-label").textContent = booking.serviceName;
+      document.getElementById("conf-date-label").textContent = `${booking.dateLabel} à ${booking.time}`;
+      document.getElementById("conf-price-label").textContent = booking.price ? formatPrice(booking.price) : "Confirmé par vocal";
+      document.getElementById("conf-subtitle").textContent = booking.isCustom
+        ? "Beauty Family Hair écoute votre note vocale et vous répond sur WhatsApp."
+        : `Votre créneau est réservé au nom de ${booking.clientName}.`;
+
+      const waMsg = encodeURIComponent(
+        `Bonjour Beauty Family Hair, je viens de réserver en ligne :\n` +
+        `Référence : ${booking.id}\n` +
+        `Prestation : ${booking.serviceName}\n` +
+        `Date : ${booking.dateLabel} à ${booking.time}\n` +
+        `Nom : ${booking.clientName}`
+      );
+      document.getElementById("conf-wa-btn").href = `https://wa.me/${SALON_WHATSAPP}?text=${waMsg}`;
+    }
+
+    function resetClientBooking() {
+      appState.isCustomModel = false;
+      appState.selectedServiceId = null;
+      appState.customImageUrl = null;
+      appState.clientCustomAudio = null;
+      appState.clientNameAudio = null;
+      appState.selectedTime = null;
+      document.getElementById("c-phone-input").value = "";
+      document.getElementById("c-name-input").value = "";
+      document.getElementById("custom-img-empty").classList.remove("hidden");
+      document.getElementById("custom-img-filled").classList.add("hidden");
+      deleteUnlimitedRecorder("clientCustom");
+      deleteUnlimitedRecorder("clientName");
+      setClientStep(1);
+    }
+
+    // =========================================================================
+    // 8. VUE DIRECTION (PLANNING, CATALOGUE, RÉGLAGES & RÉPONSE VOCALE)
+    // =========================================================================
+    function switchAppMode(mode) {
+      appState.mode = mode;
+      const clientSec = document.getElementById("mode-client");
+      const managerSec = document.getElementById("mode-manager");
+      const btnClient = document.getElementById("nav-btn-client");
+      const btnManager = document.getElementById("nav-btn-manager");
+
+      if (mode === "client") {
+        clientSec.classList.remove("hidden");
+        managerSec.classList.add("hidden");
+        btnClient.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-brand-accent text-white shadow-sm flex items-center gap-1.5";
+        btnManager.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-white/75 hover:text-white flex items-center gap-1.5";
+      } else {
+        stopStepSpeaker();
+        clientSec.classList.add("hidden");
+        managerSec.classList.remove("hidden");
+        btnManager.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-brand-accent text-white shadow-sm flex items-center gap-1.5";
+        btnClient.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-white/75 hover:text-white flex items-center gap-1.5";
+        updateManagerView();
+      }
+    }
+
+    function switchManagerTab(tab) {
+      appState.managerTab = tab;
+      const tabBookings = document.getElementById("mgr-tab-bookings");
+      const tabCatalog = document.getElementById("mgr-tab-catalog");
+      const tabSettings = document.getElementById("mgr-tab-settings");
+      const panelBookings = document.getElementById("mgr-panel-bookings");
+      const panelCatalog = document.getElementById("mgr-panel-catalog");
+      const panelSettings = document.getElementById("mgr-panel-settings");
+      const filters = document.getElementById("mgr-booking-filters");
+
+      [tabBookings, tabCatalog, tabSettings].forEach(t => {
+        t.className = "px-4 py-2 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors";
+      });
+      [panelBookings, panelCatalog, panelSettings].forEach(p => p.classList.add("hidden"));
+      filters.classList.add("hidden");
+
+      if (tab === "bookings") {
+        tabBookings.className = "px-4 py-2 rounded-lg text-xs font-bold bg-brand-primary text-white transition-colors";
+        panelBookings.classList.remove("hidden");
+        filters.classList.remove("hidden");
+      } else if (tab === "catalog") {
+        tabCatalog.className = "px-4 py-2 rounded-lg text-xs font-bold bg-brand-primary text-white transition-colors";
+        panelCatalog.classList.remove("hidden");
+        renderManagerCatalog();
+      } else if (tab === "settings") {
+        tabSettings.className = "px-4 py-2 rounded-lg text-xs font-bold bg-brand-primary text-white transition-colors";
+        panelSettings.classList.remove("hidden");
+      }
+    }
+
+    function toggleContractFormula() {
+      appState.isDelegatedCommission = !appState.isDelegatedCommission;
+      const badge = document.getElementById("contract-mode-badge");
+      if (appState.isDelegatedCommission) {
+        badge.textContent = "Formule : Gestion Déléguée (Commission 10 % par prestation)";
+      } else {
+        badge.textContent = "Formule : Gestion Autonome (Forfait fixe à la livraison)";
+      }
+      updateManagerView();
+    }
+
+    function setManagerFilter(filter) {
+      appState.managerFilter = filter;
+      ["ALL", "PENDING", "CONFIRMED"].forEach(f => {
+        const btn = document.getElementById(`filter-btn-${f}`);
+        if (f === filter) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-accent text-white transition-colors";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors";
+        }
+      });
+      renderManagerBookingsGrid();
+    }
+
+    function updateManagerView() {
+      const totalCount = appState.bookings.length;
+      const pendingCount = appState.bookings.filter(b => b.status === "PENDING").length;
+      const confirmedRevenue = appState.bookings
+        .filter(b => b.status === "CONFIRMED" && b.price)
+        .reduce((acc, b) => acc + b.price, 0);
+
+      document.getElementById("nav-pending-badge").textContent = pendingCount;
+      document.getElementById("kpi-total-count").textContent = totalCount;
+      document.getElementById("kpi-pending-count").textContent = pendingCount;
+      document.getElementById("kpi-revenue-total").textContent = formatPrice(confirmedRevenue);
+
+      if (appState.isDelegatedCommission) {
+        document.getElementById("kpi-commission-label").textContent = "Gestion Déléguée (10 %)";
+        document.getElementById("kpi-commission-value").textContent = formatPrice(Math.round(confirmedRevenue * 0.1));
+        document.getElementById("kpi-commission-sub").textContent = "10 % par prestation confirmée";
+      } else {
+        document.getElementById("kpi-commission-label").textContent = "Gestion Autonome Salon";
+        document.getElementById("kpi-commission-value").textContent = "0 % commission";
+        document.getElementById("kpi-commission-sub").textContent = "Forfait fixe réglé à la livraison";
+      }
+
+      renderManagerBookingsGrid();
+    }
+
+    function renderManagerBookingsGrid() {
+      const grid = document.getElementById("manager-bookings-grid");
+      const filtered = appState.bookings.filter(b => {
+        if (appState.managerFilter === "PENDING") return b.status === "PENDING";
+        if (appState.managerFilter === "CONFIRMED") return b.status === "CONFIRMED";
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-brand-subtle p-8 text-center text-sm text-brand-primary/60">
+            Aucun rendez-vous dans cette catégorie.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const isPending = b.status === "PENDING";
+        return `
+          <article class="bg-white rounded-2xl border-2 ${isPending ? "border-brand-accent/60" : "border-brand-subtle"} p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] font-bold text-brand-primary/60">${b.id} &bull; ${b.dateLabel}</span>
+                  <h3 class="font-bold text-base text-brand-primary mt-0.5">${b.clientName}</h3>
+                  <p class="text-xs font-semibold text-brand-accent">+221 ${b.clientPhone}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                  isPending
+                    ? "bg-brand-accent-light text-brand-accent"
+                    : "bg-brand-primary-tint text-brand-primary"
+                }">
+                  ${isPending ? "À chiffrer" : "Confirmé"}
+                </span>
+              </div>
+
+              <div class="p-3 rounded-xl bg-brand-surface border border-brand-subtle flex items-center justify-between text-xs">
+                <div>
+                  <div class="font-bold text-brand-primary">${b.serviceName}</div>
+                  <div class="text-brand-primary/70 mt-0.5">Horaire : <strong>${b.time}</strong></div>
+                </div>
+                <div class="text-right font-extrabold text-brand-primary">
+                  ${b.price ? formatPrice(b.price) : "Devis en attente"}
+                </div>
+              </div>
+
+              ${(b.customImageUrl || b.clientAudioUrl) ? `
+                <div class="p-3 rounded-xl bg-brand-primary-tint/70 border border-brand-subtle space-y-2.5">
+                  ${b.customImageUrl ? `
+                    <div class="flex items-center gap-3">
+                      <img
+                        src="${b.customImageUrl}"
+                        onclick="openPhotoLightbox('${b.customImageUrl}', '${b.clientName.replace(/'/g, "\\'")}')"
+                        alt="Modèle cliente"
+                        class="w-16 h-16 rounded-xl object-cover border border-brand-subtle cursor-zoom-in shrink-0"
+                      />
+                      <div class="text-[11px] text-brand-primary/80">
+                        <span class="font-bold text-brand-primary block">Photo modèle envoyée</span>
+                        <span>Touchez pour inspecter en grand</span>
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  ${b.clientAudioUrl ? `
+                    <div class="space-y-1">
+                      <div class="text-[11px] font-bold text-brand-primary">Note vocale de la cliente :</div>
+                      <audio controls src="${b.clientAudioUrl}" class="w-full h-8"></audio>
+                      ${b.clientTranscript ? `<p class="text-[11px] text-brand-primary/75 leading-snug">${b.clientTranscript}</p>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              ${b.managerReplyAudioUrl ? `
+                <div class="p-2.5 rounded-xl bg-brand-accent-light/60 border border-brand-accent-subtle space-y-1">
+                  <div class="text-[10px] font-bold text-brand-accent uppercase">Réponse vocale envoyée</div>
+                  <audio controls src="${b.managerReplyAudioUrl}" class="w-full h-8"></audio>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="pt-3 border-t border-brand-subtle">
+              <button
+                type="button"
+                onclick="openManagerReplyModal('${b.id}')"
+                class="w-full py-2.5 px-3 rounded-xl bg-brand-accent-grad hover:opacity-95 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                </svg>
+                <span>Répondre par vocal WhatsApp</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderManagerCatalog() {
+      const grid = document.getElementById("manager-catalog-grid");
+      grid.innerHTML = SERVICES.map(srv => `
+        <div class="bg-white rounded-2xl border border-brand-subtle overflow-hidden shadow-xs flex flex-col">
+          <img
+            src="${srv.imageUrl}"
+            onerror="this.src='${srv.fallbackUrl}'"
+            alt="${srv.name}"
+            class="w-full h-36 object-cover"
+          />
+          <div class="p-3.5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-brand-accent">
+                <span>${srv.category} &bull; ${srv.duration}</span>
+                <span>${formatPrice(srv.price)}</span>
+              </div>
+              <h4 class="font-bold text-sm text-brand-primary mt-1">${srv.name}</h4>
+              <p class="text-[11px] text-brand-primary/65 mt-1">${srv.subtitle}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addNewCatalogService(event) {
+      event.preventDefault();
+      const category = document.getElementById("cat-new-category").value;
+      const name = document.getElementById("cat-new-name").value.trim();
+      const duration = document.getElementById("cat-new-duration").value.trim();
+      const price = parseInt(document.getElementById("cat-new-price").value, 10);
+      const imageUrl = document.getElementById("cat-new-image").value.trim() || SAMPLE_INSPIRATION_PHOTO;
+
+      SERVICES.push({
+        id: "srv-" + Date.now(),
+        category,
+        name,
+        duration,
+        price,
+        subtitle: "Prestation ajoutée depuis l'Espace Direction",
+        imageUrl,
+        fallbackUrl: SAMPLE_INSPIRATION_PHOTO
+      });
+
+      event.target.reset();
+      renderClientServices();
+      renderManagerCatalog();
+      showToast("Nouvelle prestation ajoutée au catalogue");
+    }
+
+    function openManagerReplyModal(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b) return;
+
+      appState.activeModalBookingId = bookingId;
+      appState.managerReplyAudio = null;
+      deleteUnlimitedRecorder("managerReply");
+
+      document.getElementById("m-reply-client-title").textContent = `${b.clientName} (+221 ${b.clientPhone})`;
+      document.getElementById("m-reply-client-sub").textContent = `${b.serviceName} — ${b.dateLabel}`;
+      document.getElementById("m-reply-price").value = b.price || "";
+
+      const allSlots = getDynamicTimeGroups().flatMap(g => g.slots);
+      if (!allSlots.includes(b.time)) allSlots.unshift(b.time);
+      document.getElementById("m-reply-time").innerHTML = allSlots.map(t =>
+        `<option value="${t}" ${t === b.time ? "selected" : ""}>${t}</option>`
+      ).join("");
+
+      document.getElementById("m-prompt-wo").textContent = `« Sa rendez-vous bi ci Beauty Family Hair jàpp na, mën nga ñëw ${b.dateLabel.toLowerCase()} ci ${b.time}... »`;
+      document.getElementById("m-prompt-fr").textContent = `« Votre réservation chez Beauty Family Hair est confirmée pour ${b.dateLabel.toLowerCase()} à ${b.time}... »`;
+
+      const mediaBox = document.getElementById("m-reply-client-media");
+      if (b.customImageUrl || b.clientAudioUrl) {
+        mediaBox.classList.remove("hidden");
+        mediaBox.innerHTML = `
+          ${b.customImageUrl ? `
+            <div class="flex items-center gap-3">
+              <img src="${b.customImageUrl}" onclick="openPhotoLightbox('${b.customImageUrl}', '${b.clientName.replace(/'/g, "\\'")}')" class="w-20 h-20 rounded-xl object-cover border border-brand-subtle cursor-zoom-in" />
+              <div class="text-xs text-brand-primary">
+                <strong>Modèle demandé par la cliente</strong>
+                <p class="text-[11px] opacity-70 mt-0.5">Touchez la photo pour l'agrandir.</p>
+              </div>
+            </div>
+          ` : ""}
+          ${b.clientAudioUrl ? `
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold text-brand-primary">Écouter la note vocale de la cliente :</span>
+              <audio controls src="${b.clientAudioUrl}" class="w-full h-9"></audio>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        mediaBox.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("modal-manager-reply");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function confirmBookingWithVoiceReply() {
+      const b = appState.bookings.find(item => item.id === appState.activeModalBookingId);
+      if (!b) return;
+
+      const priceVal = parseInt(document.getElementById("m-reply-price").value, 10);
+      const confirmedTime = document.getElementById("m-reply-time").value;
+
+      if (!priceVal || priceVal < 500) {
+        showToast("Veuillez saisir le tarif en FCFA.");
+        return;
+      }
+
+      b.price = priceVal;
+      b.time = confirmedTime;
+      b.status = "CONFIRMED";
+      if (appState.managerReplyAudio) {
+        b.managerReplyAudioUrl = appState.managerReplyAudio.url;
+      }
+
+      const cleanPhone = b.clientPhone.replace(/\s+/g, "");
+      const waText = encodeURIComponent(
+        `Salam ${b.clientName}, votre réservation chez Beauty Family Hair est confirmée.\n` +
+        `• Prestation : ${b.serviceName}\n` +
+        `• Jour & Heure : ${b.dateLabel} à ${b.time}\n` +
+        `• Tarif : ${formatPrice(b.price)}\n` +
+        (b.managerReplyAudioUrl ? `• Réponse vocale de confirmation jointe (Wolof / Français).` : ``)
+      );
+
+      closeAllModals();
+      updateManagerView();
+      showToast(`RDV confirmé (${formatPrice(b.price)}) — Ouverture WhatsApp`);
+
+      window.open(`https://wa.me/221${cleanPhone}?text=${waText}`, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 9. MODALE AJOUT MANUEL & LIGHTBOX
+    // =========================================================================
+    function openWalkinModal() {
+      document.getElementById("w-service").innerHTML = SERVICES.map(s =>
+        `<option value="${s.id}">${s.name} — ${formatPrice(s.price)}</option>`
+      ).join("");
+      document.getElementById("w-date").innerHTML = DATES_LIST.map(d =>
+        `<option value="${d.id}">${d.fullLabel}</option>`
+      ).join("");
+      const allSlots = getDynamicTimeGroups().flatMap(g => g.slots);
+      document.getElementById("w-time").innerHTML = allSlots.map(t =>
+        `<option value="${t}">${t}</option>`
+      ).join("");
+
+      const modal = document.getElementById("modal-walkin");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function submitWalkinBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById("w-name").value.trim();
+      const phone = document.getElementById("w-phone").value.trim();
+      const serviceId = document.getElementById("w-service").value;
+      const dateId = document.getElementById("w-date").value;
+      const time = document.getElementById("w-time").value;
+
+      const srv = SERVICES.find(s => s.id === serviceId);
+      const dateObj = DATES_LIST.find(d => d.id === dateId);
+
+      appState.bookings.unshift({
+        id: "BF-" + Math.floor(400 + Math.random() * 590),
+        clientName: name,
+        clientPhone: phone,
+        dateId,
+        dateLabel: dateObj.fullLabel,
+        time,
+        isCustom: false,
+        serviceName: srv.name,
+        price: srv.price,
+        status: "CONFIRMED",
+        customImageUrl: null,
+        clientAudioUrl: null,
+        managerReplyAudioUrl: null
+      });
+
+      event.target.reset();
+      closeAllModals();
+      updateManagerView();
+      showToast("Rendez-vous enregistré dans l'agenda");
+    }
+
+    function openPhotoLightbox(imgSrc, clientName) {
+      document.getElementById("lightbox-caption").textContent = `Modèle envoyé par ${clientName}`;
+      document.getElementById("lightbox-image").src = imgSrc;
+      const lb = document.getElementById("modal-lightbox");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeAllModals() {
+      ["modal-manager-reply", "modal-walkin", "modal-lightbox"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("app-toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("opacity-0"), 3200);
+    }
+
+    // Initialisation
+    renderCategoryPills();
+    renderClientServices();
+    updateManagerView();
+  </script>
+</body>
+</html>
