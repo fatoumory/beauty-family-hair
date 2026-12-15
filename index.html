@@ -381,23 +381,7 @@
 
           <div>
             <h2 class="font-display text-2xl text-brand-primary tracking-wide">Votre Modèle d'Inspiration</h2>
-            <p class="text-xs text-brand-primary/75 mt-0.5">Choisissez le type de prestation pour connaître le tarif immédiat, puis ajoutez votre photo.</p>
-          </div>
-
-          <!-- Bloc 0 : Type de prestation & Tarif immédiat (sans appel) -->
-          <div class="p-3.5 rounded-2xl bg-white border border-brand-subtle space-y-2 shadow-xs">
-            <label for="custom-service-type" class="block text-xs font-bold text-brand-primary">
-              Type de prestation souhaitée <span class="text-brand-accent">*</span>
-            </label>
-            <select
-              id="custom-service-type"
-              onchange="onCustomServiceTypeChange()"
-              class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-xs font-semibold text-brand-primary bg-white focus:outline-none focus:border-brand-accent"
-            ></select>
-            <div class="flex items-center justify-between pt-1 text-xs">
-              <span class="text-brand-primary/65">Tarif affiché (sans appel)</span>
-              <span id="custom-price-preview" class="font-extrabold text-brand-accent"></span>
-            </div>
+            <p class="text-xs text-brand-primary/75 mt-0.5">Partagez la coiffure souhaitée et expliquez vos préférences à la fondatrice.</p>
           </div>
 
           <!-- Bloc 1 : Importation Photo -->
@@ -900,6 +884,13 @@
             class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
           >
             À valider
+          </button>
+          <button
+            id="filter-btn-QUOTED"
+            onclick="setManagerFilter('QUOTED')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-tint transition-colors"
+          >
+            Devis proposé
           </button>
           <button
             id="filter-btn-CONFIRMED"
@@ -1863,10 +1854,7 @@
     }
 
     function getRequestedDurationMinutes() {
-      if (appState.isCustomModel) {
-        const srv = SERVICES.find(s => s.id === appState.customServiceId);
-        return srv ? parseDurationMinutes(srv.duration) : 120;
-      }
+      if (appState.isCustomModel) return 120;
       if (appState.selectedOfferId) {
         const off = OFFERS.find(o => o.id === appState.selectedOfferId);
         return off && off.duration ? parseDurationMinutes(off.duration) : 120;
@@ -1883,7 +1871,7 @@
       const end = start + Math.max(30, durationMin || 120);
 
       const active = appState.bookings
-        .filter(b => b.id !== excludeBookingId && b.dateId === dateId && (b.status === "CONFIRMED" || b.status === "PENDING"))
+        .filter(b => b.id !== excludeBookingId && b.dateId === dateId && (b.status === "CONFIRMED" || b.status === "PENDING" || b.status === "QUOTED"))
         .map(b => {
           const s = timeToMinutes(b.time);
           return { start: s, end: s + (b.durationMin || 120) };
@@ -1946,7 +1934,6 @@
       guideLang: "WO",
       guidePlaying: false,
       isCustomModel: false,
-      customServiceId: null,
       selectedServiceId: null,
       selectedOfferId: null,
       customImageUrl: null,
@@ -1977,9 +1964,9 @@
           time: "11:00",
           durationMin: 150,
           isCustom: true,
-          serviceName: "Modèle sur mesure — Tresses longues (mi-dos et plus)",
-          price: 20000,
-          status: "CONFIRMED",
+          serviceName: "Modèle sur mesure (Photo + Vocal)",
+          price: null,
+          status: "PENDING",
           customImageUrl: SAMPLE_INSPIRATION_PHOTO,
           clientAudioUrl: createSynthesizedWavUrl(4, 392),
           clientAudioDuration: 16,
@@ -2439,33 +2426,66 @@
       const sec = document.getElementById("client-my-bookings-section");
       const listEl = document.getElementById("client-my-bookings-list");
       if (!sec || !listEl) return;
-      const active = appState.bookings.filter(b => b.status === "PENDING" || b.status === "CONFIRMED");
+      const active = appState.bookings.filter(b => b.status === "PENDING" || b.status === "QUOTED" || b.status === "CONFIRMED");
       sec.classList.toggle("hidden", active.length === 0);
       if (active.length === 0) return;
 
-      listEl.innerHTML = active.slice(0, 4).map(b => `
-        <div class="p-3 rounded-2xl bg-white border border-brand-subtle shadow-xs space-y-2">
+      const clientBadge = {
+        PENDING: { label: "En attente de tarif", cls: "bg-brand-accent-light text-brand-accent" },
+        QUOTED: { label: "Devis proposé", cls: "bg-amber-100 text-amber-800" },
+        CONFIRMED: { label: "Validée", cls: "bg-brand-primary-tint text-brand-primary" }
+      };
+
+      listEl.innerHTML = active.slice(0, 5).map(b => {
+        const badge = clientBadge[b.status] || clientBadge.CONFIRMED;
+        const isQuoted = b.status === "QUOTED";
+        return `
+        <div class="p-3 rounded-2xl bg-white border ${isQuoted ? "border-2 border-amber-400" : "border-brand-subtle"} shadow-xs space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="text-[10px] font-mono font-bold text-brand-primary/60">${b.id} &bull; ${b.dateLabel} à ${b.time}</div>
               <div class="text-xs font-bold text-brand-primary truncate mt-0.5">${escapeHtml(b.serviceName)}</div>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0 ${
-              b.status === "PENDING" ? "bg-brand-accent-light text-brand-accent" : "bg-brand-primary-tint text-brand-primary"
-            }">
-              ${b.status === "PENDING" ? "En attente" : "Validée"}
+            <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0 ${badge.cls}">
+              ${badge.label}
             </span>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openRescheduleModal('${b.id}')" class="py-1.5 rounded-xl bg-brand-primary-tint text-brand-primary text-[11px] font-bold hover:bg-brand-primary hover:text-white transition-colors">
-              Reporter
-            </button>
-            <button type="button" onclick="askCancelBooking('${b.id}')" class="py-1.5 rounded-xl bg-brand-accent-light text-brand-accent text-[11px] font-bold hover:bg-brand-accent hover:text-white transition-colors">
-              Annuler
-            </button>
-          </div>
-        </div>
-      `).join("");
+          ${isQuoted ? `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-amber-900">Tarif proposé par le salon</span>
+                <strong class="text-sm font-extrabold text-brand-accent">${formatPrice(b.price)}</strong>
+              </div>
+              ${b.managerReplyAudioUrl ? `<audio controls src="${b.managerReplyAudioUrl}" class="w-full h-8"></audio>` : ""}
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="acceptQuote('${b.id}')" class="py-2 rounded-xl bg-brand-accent-grad text-white text-[11px] font-bold shadow-xs hover:opacity-95 transition-opacity">
+                Accepter le tarif
+              </button>
+              <button type="button" onclick="askCancelBooking('${b.id}')" class="py-2 rounded-xl bg-brand-accent-light text-brand-accent text-[11px] font-bold hover:bg-brand-accent hover:text-white transition-colors">
+                Refuser / Annuler
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openRescheduleModal('${b.id}')" class="py-1.5 rounded-xl bg-brand-primary-tint text-brand-primary text-[11px] font-bold hover:bg-brand-primary hover:text-white transition-colors">
+                Reporter
+              </button>
+              <button type="button" onclick="askCancelBooking('${b.id}')" class="py-1.5 rounded-xl bg-brand-accent-light text-brand-accent text-[11px] font-bold hover:bg-brand-accent hover:text-white transition-colors">
+                Annuler
+              </button>
+            </div>
+          `}
+        </div>`;
+      }).join("");
+    }
+
+    function acceptQuote(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b || b.status !== "QUOTED") return;
+      b.status = "CONFIRMED";
+      updateManagerView();
+      showToast(`Tarif accepté (${formatPrice(b.price)}) — Rendez-vous confirmé !`);
     }
 
     function formatIsoDate(iso) {
@@ -2539,27 +2559,7 @@
       appState.selectedServiceId = null;
       appState.selectedOfferId = null;
       appState.selectedTime = null;
-
-      const activeServices = SERVICES.filter(s => s.active !== false);
-      const sel = document.getElementById("custom-service-type");
-      sel.innerHTML = activeServices.map(s =>
-        `<option value="${s.id}">${escapeHtml(serviceLabel(s))} — ${servicePriceText(s)}</option>`
-      ).join("");
-      if (activeServices.length) {
-        if (!appState.customServiceId || !activeServices.some(s => s.id === appState.customServiceId)) {
-          appState.customServiceId = activeServices[0].id;
-        }
-        sel.value = appState.customServiceId;
-      }
-      onCustomServiceTypeChange();
       setClientStep("custom");
-    }
-
-    function onCustomServiceTypeChange() {
-      const sel = document.getElementById("custom-service-type");
-      appState.customServiceId = sel.value;
-      const srv = SERVICES.find(s => s.id === appState.customServiceId);
-      document.getElementById("custom-price-preview").textContent = srv ? servicePriceText(srv) : "—";
     }
 
     function onCustomImageSelected(event) {
@@ -2601,18 +2601,17 @@
     function renderStep2DateAndTime() {
       const banner = document.getElementById("step2-service-summary");
       if (appState.isCustomModel) {
-        const customSrv = SERVICES.find(s => s.id === appState.customServiceId);
         banner.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
             ${appState.customImageUrl ? `<img src="${appState.customImageUrl}" class="w-11 h-11 rounded-xl object-cover border border-brand-subtle shrink-0" />` : ""}
             <div class="min-w-0">
-              <div class="text-xs font-bold text-brand-primary truncate">Modèle sur mesure (${customSrv ? escapeHtml(customSrv.category) : "Salon"})</div>
+              <div class="text-xs font-bold text-brand-primary truncate">Modèle sur mesure</div>
               <div class="text-[11px] text-brand-primary/70">
                 ${appState.customImageUrl ? "Photo jointe" : "Sans photo"} &bull; ${appState.clientCustomAudio ? `Vocal (${formatTimer(appState.clientCustomAudio.durationSec)})` : "Sans vocal"}
               </div>
             </div>
           </div>
-          <span class="text-xs font-extrabold text-brand-accent shrink-0">${customSrv ? servicePriceText(customSrv) : "Tarif affiché"}</span>
+          <span class="px-2 py-1 rounded-lg bg-brand-accent-light text-brand-accent text-[10px] font-bold shrink-0">Selon complexité</span>
         `;
       } else if (appState.selectedOfferId) {
         const off = OFFERS.find(o => o.id === appState.selectedOfferId);
@@ -2731,10 +2730,9 @@
       document.getElementById("c-company-wrap").classList.toggle("hidden", !appState.selectedOfferId);
 
       if (appState.isCustomModel) {
-        const customSrv = SERVICES.find(s => s.id === appState.customServiceId);
-        document.getElementById("step3-title").textContent = customSrv ? `Modèle sur mesure — ${serviceLabel(customSrv)}` : "Modèle sur mesure";
-        document.getElementById("step3-datetime").textContent = `${dateObj.fullLabel} à ${appState.selectedTime} (~${customSrv ? customSrv.duration : "2h00"})`;
-        document.getElementById("step3-price").textContent = customSrv ? servicePriceText(customSrv) : "Tarif salon";
+        document.getElementById("step3-title").textContent = "Modèle sur mesure (Photo + Vocal)";
+        document.getElementById("step3-datetime").textContent = `${dateObj.fullLabel} à ${appState.selectedTime}`;
+        document.getElementById("step3-price").textContent = "Fixé selon la complexité du modèle";
       } else if (appState.selectedOfferId) {
         const off = OFFERS.find(o => o.id === appState.selectedOfferId);
         const qtyInput = document.getElementById("c-pro-qty");
@@ -2771,11 +2769,10 @@
 
       let serviceName, price, status, durationMin;
       if (appState.isCustomModel) {
-        const customSrv = SERVICES.find(s => s.id === appState.customServiceId);
-        serviceName = customSrv ? `Modèle sur mesure — ${serviceLabel(customSrv)}` : "Modèle sur mesure";
-        price = customSrv ? customSrv.price : null;
-        durationMin = customSrv ? parseDurationMinutes(customSrv.duration) : 120;
-        status = price ? "CONFIRMED" : "PENDING";
+        serviceName = "Modèle sur mesure (Photo + Vocal)";
+        price = null;
+        durationMin = 120;
+        status = "PENDING";
       } else if (off) {
         const qty = Math.max(parseInt(document.getElementById("c-pro-qty").value, 10) || 1, off.minQty || 1);
         serviceName = `Offre Pro : ${off.title} (${qty} pers.)`;
@@ -2938,7 +2935,7 @@
 
     function setManagerFilter(filter) {
       appState.managerFilter = filter;
-      ["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED", "PRO"].forEach(f => {
+      ["ALL", "PENDING", "QUOTED", "CONFIRMED", "COMPLETED", "CANCELLED", "PRO"].forEach(f => {
         const btn = document.getElementById(`filter-btn-${f}`);
         if (!btn) return;
         if (f === filter) {
@@ -2984,6 +2981,7 @@
       const grid = document.getElementById("manager-bookings-grid");
       const filtered = appState.bookings.filter(b => {
         if (appState.managerFilter === "PENDING") return b.status === "PENDING";
+        if (appState.managerFilter === "QUOTED") return b.status === "QUOTED";
         if (appState.managerFilter === "CONFIRMED") return b.status === "CONFIRMED";
         if (appState.managerFilter === "COMPLETED") return b.status === "COMPLETED";
         if (appState.managerFilter === "CANCELLED") return b.status === "CANCELLED";
@@ -3002,6 +3000,7 @@
 
       const statusMeta = {
         PENDING: { label: "À chiffrer", badge: "bg-brand-accent-light text-brand-accent", border: "border-brand-accent/60" },
+        QUOTED: { label: "Devis proposé", badge: "bg-amber-50 text-amber-700 border border-amber-200", border: "border-amber-300" },
         CONFIRMED: { label: "Validée", badge: "bg-brand-primary-tint text-brand-primary", border: "border-brand-subtle" },
         COMPLETED: { label: "Terminée", badge: "bg-emerald-50 text-emerald-700 border border-emerald-200", border: "border-emerald-200" },
         CANCELLED: { label: "Annulée", badge: "bg-gray-100 text-gray-500", border: "border-dashed border-gray-300 opacity-75" }
@@ -3009,7 +3008,7 @@
 
       grid.innerHTML = filtered.map(b => {
         const meta = statusMeta[b.status] || statusMeta.CONFIRMED;
-        const canAct = b.status === "PENDING" || b.status === "CONFIRMED";
+        const canAct = b.status === "PENDING" || b.status === "QUOTED" || b.status === "CONFIRMED";
         return `
           <article class="bg-white rounded-2xl border-2 ${meta.border} p-5 shadow-xs flex flex-col justify-between gap-4">
             <div class="space-y-3">
@@ -3692,25 +3691,29 @@
         return;
       }
 
+      const wasPending = b.status === "PENDING";
       b.price = priceVal;
       b.time = confirmedTime;
-      b.status = "CONFIRMED";
+      b.status = wasPending ? "QUOTED" : b.status;
       if (appState.managerReplyAudio) {
         b.managerReplyAudioUrl = appState.managerReplyAudio.url;
       }
 
       const cleanPhone = b.clientPhone.replace(/\s+/g, "");
       const waText = encodeURIComponent(
-        `Salam ${b.clientName}, votre réservation chez Beauty Family Hair est confirmée.\n` +
+        `Salam ${b.clientName}, ${wasPending ? "voici notre proposition de tarif chez Beauty Family Hair" : "votre réservation chez Beauty Family Hair est confirmée"}.\n` +
         `• Prestation : ${b.serviceName}\n` +
         `• Jour & Heure : ${b.dateLabel} à ${b.time}\n` +
         `• Tarif : ${formatPrice(b.price)}\n` +
-        (b.managerReplyAudioUrl ? `• Réponse vocale de confirmation jointe (Wolof / Français).` : ``)
+        (wasPending ? `• Vous pouvez accepter ou refuser ce devis directement sur l'application.\n` : ``) +
+        (b.managerReplyAudioUrl ? `• Réponse vocale jointe (Wolof / Français).` : ``)
       );
 
       closeAllModals();
       updateManagerView();
-      showToast(`RDV confirmé (${formatPrice(b.price)}) — Ouverture WhatsApp`);
+      showToast(wasPending
+        ? `Devis proposé (${formatPrice(b.price)}) — En attente de validation cliente`
+        : `RDV confirmé (${formatPrice(b.price)}) — Ouverture WhatsApp`);
 
       window.open(`https://wa.me/221${cleanPhone}?text=${waText}`, "_blank", "noopener,noreferrer");
     }
