@@ -1419,8 +1419,8 @@
             </select>
           </div>
           <div>
-            <label for="off-duration" class="block text-xs font-bold text-brand-primary mb-1">Durée / Validité (texte)</label>
-            <input type="text" id="off-duration" placeholder="Ex : 2h00 ou Cette semaine" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent" />
+            <label for="off-duration" class="block text-xs font-bold text-brand-primary mb-1">Durée estimée</label>
+            <input type="text" id="off-duration" placeholder="Ex : 2h00 ou Demi-journée" class="w-full px-3 py-2.5 rounded-xl border border-brand-subtle text-sm text-brand-primary focus:outline-none focus:border-brand-accent" />
           </div>
         </div>
 
@@ -3082,12 +3082,10 @@
                 </button>
               ` : ""}
               ${canAct ? `
-                <div class="grid ${b.status === "CONFIRMED" ? "grid-cols-3" : "grid-cols-2"} gap-1.5">
-                  ${b.status === "CONFIRMED" ? `
-                    <button type="button" onclick="completeBooking('${b.id}')" class="py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition-colors">
-                      Terminer
-                    </button>
-                  ` : ""}
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" onclick="completeBooking('${b.id}')" class="py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition-colors">
+                    Terminer
+                  </button>
                   <button type="button" onclick="openRescheduleModal('${b.id}')" class="py-1.5 rounded-lg bg-brand-primary-tint text-brand-primary text-[11px] font-bold transition-colors">
                     Reporter
                   </button>
@@ -3443,7 +3441,7 @@
               <div class="p-3 rounded-xl bg-brand-surface border border-brand-subtle text-xs space-y-1">
                 ${off.priceType === "fixed" && offerOriginalPrice(off) ? `<div class="flex justify-between"><span class="opacity-65">Ancien tarif</span><span class="line-through text-brand-primary/50">${formatPrice(offerOriginalPrice(off))}</span></div>` : ""}
                 <div class="flex justify-between"><span class="opacity-65">Tarif pro</span><strong class="text-brand-accent">${offerPriceText(off)}</strong></div>
-                ${off.duration ? `<div class="flex justify-between"><span class="opacity-65">Durée / Validité</span><strong class="text-brand-primary">${escapeHtml(off.duration)}</strong></div>` : ""}
+                ${off.duration ? `<div class="flex justify-between"><span class="opacity-65">Durée estimée</span><strong class="text-brand-primary">${escapeHtml(off.duration)}</strong></div>` : ""}
                 <div class="flex justify-between"><span class="opacity-65">Minimum</span><strong class="text-brand-primary">${off.minQty || 1} pers.</strong></div>
                 <div class="flex justify-between"><span class="opacity-65">Date limite</span><strong class="text-brand-primary">${off.validUntil ? formatIsoDate(off.validUntil) : "Sans limite"}</strong></div>
                 <div class="flex justify-between"><span class="opacity-65">Réservations</span><strong class="text-brand-primary">${bookingsCount}</strong></div>
